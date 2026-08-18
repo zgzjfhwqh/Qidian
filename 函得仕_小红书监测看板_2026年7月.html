@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>函得仕 · 站外种草到站内成交 · 2026年7月复盘</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --primary:#ff2442; --primary-2:#ff4d6d; --primary-3:#ff6b8a;
+  --bg:#f7f8fa; --card:#ffffff; --ink:#1f2330; --ink-2:#4b5163; --ink-3:#8b90a0;
+  --line:#e9ebf0; --soft:#fff0f3; --soft-2:#ffe4e9;
+  --green:#059669; --green-bg:#d1fae5; --red:#dc2626; --red-bg:#fee2e2;
+  --amber:#d97706; --amber-bg:#fef3c7; --blue:#2563eb; --blue-bg:#dbeafe;
+  --purple:#7c3aed; --purple-bg:#f3e8ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.72;-webkit-font-smoothing:antialiased;font-size:14.5px;}
+.toolbar{position:sticky;top:0;z-index:99;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:9px 22px;display:flex;align-items:center;gap:10px;}
+.tname{font-weight:700;font-size:13.5px;margin-right:auto;color:var(--ink-2);}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 13px;font-size:12.5px;
+  cursor:pointer;color:var(--ink-2);font-family:inherit;transition:.15s;}
+.btn:hover{border-color:var(--primary);color:var(--primary);}
+.btn.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 22px 80px;}
+.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 55%,var(--primary-3) 100%);
+  border-radius:16px;padding:32px 34px;color:#fff;margin-bottom:20px;}
+.hero h1{font-size:26px;font-weight:800;letter-spacing:-.4px;margin-bottom:9px;}
+.hero .sub{font-size:13px;opacity:.93;line-height:1.85;}
+.hero .oneline{margin-top:16px;padding-top:15px;border-top:1px solid rgba(255,255,255,.28);font-size:15px;font-weight:600;line-height:1.75;}
+.tags{margin-top:15px;display:flex;gap:7px;flex-wrap:wrap;}
+.tag{background:rgba(255,255,255,.19);border:1px solid rgba(255,255,255,.3);border-radius:20px;
+  padding:3px 12px;font-size:11.5px;}
+.parthead{margin:34px 0 14px;padding:16px 22px;border-radius:14px;background:var(--ink);color:#fff;}
+.parthead .pn{font-size:11.5px;letter-spacing:2px;opacity:.6;font-weight:600;}
+.parthead h2{font-size:20px;font-weight:800;margin-top:3px;letter-spacing:-.3px;}
+.parthead .pd{font-size:12.5px;opacity:.78;margin-top:5px;line-height:1.7;}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:16px;}
+section>h3{font-size:17px;font-weight:750;margin-bottom:5px;letter-spacing:-.2px;padding-bottom:9px;border-bottom:2px solid var(--soft-2);}
+section>h3.plain{border-bottom:none;padding-bottom:0;}
+h4{font-size:14.5px;font-weight:700;margin:20px 0 8px;color:var(--ink);}
+h4:first-of-type{margin-top:12px;}
+p{margin-bottom:10px;color:var(--ink-2);}
+.h2sub{font-size:12.5px;color:var(--ink-3);margin:8px 0 14px;line-height:1.7;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:880px){.two{grid-template-columns:1fr;}}
+.chart-container{position:relative;height:320px;background:#fcfcfd;border:1px solid var(--line);border-radius:10px;padding:12px;}
+.full-chart{position:relative;height:360px;background:#fcfcfd;border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 4px;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:11px;margin:14px 0;}
+.stat{background:linear-gradient(160deg,var(--soft) 0%,#fff 100%);border:1px solid var(--soft-2);
+  border-radius:11px;padding:14px 15px;}
+.stat .value{font-size:24px;font-weight:800;color:var(--primary);letter-spacing:-.6px;line-height:1.25;}
+.stat .label{font-size:11.5px;color:var(--ink-3);margin-top:3px;font-weight:600;}
+.stat .change{font-size:11px;margin-top:6px;font-weight:600;}
+.change.up{color:var(--green);} .change.down{color:var(--red);} .change.neutral{color:var(--ink-3);}
+.stat.blue{background:linear-gradient(160deg,var(--blue-bg) 0%,#fff 100%);border-color:#bfdbfe;}
+.stat.blue .value{color:var(--blue);}
+.conclusion{background:#fcfcfd;border-left:3px solid var(--primary);border-radius:0 9px 9px 0;
+  padding:13px 17px;margin:13px 0;font-size:14px;color:var(--ink-2);}
+.conclusion b,.insight-card b{color:var(--ink);font-weight:700;}
+.conclusion.amber{border-left-color:#f59e0b;} .conclusion.green{border-left-color:#16a34a;} .conclusion.blue{border-left-color:#2563eb;}
+.insight-card{background:var(--soft);border:1px solid var(--soft-2);border-radius:11px;padding:15px 18px;margin:13px 0;font-size:14px;color:var(--ink-2);}
+.trend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0;}
+.tcard{background:#fcfcfd;border:1px solid var(--line);border-radius:11px;padding:14px 16px;font-size:13px;color:var(--ink-2);}
+.tcard h4{font-size:13.5px;margin:0 0 6px;}
+.tcard.green{background:#f0fdf4;border-color:#bbf7d0;} .tcard.green h4{color:var(--green);}
+.tcard.red{background:#fef2f2;border-color:#fecaca;} .tcard.red h4{color:var(--red);}
+.tcard.amber{background:#fffbeb;border-color:#fde68a;} .tcard.amber h4{color:var(--amber);}
+.tcard.blue{background:#eff6ff;border-color:#bfdbfe;} .tcard.blue h4{color:var(--blue);}
+.tcard.purple{background:#faf5ff;border-color:#e9d5ff;} .tcard.purple h4{color:var(--purple);}
+table{width:100%;border-collapse:collapse;font-size:12.8px;margin:12px 0;}
+th{background:#fafbfc;padding:9px 8px;text-align:left;font-weight:700;color:var(--ink-2);
+  border-bottom:2px solid var(--line);white-space:nowrap;font-size:12px;}
+td{padding:8px;border-bottom:1px solid #f2f3f6;color:var(--ink-2);}
+tr:hover td{background:#fcfcfd;}
+tr.top1 td{background:#fff5f7;} tr.top2 td{background:#fff9fa;} tr.top3 td{background:#fffcfd;}
+tr.me td{background:var(--purple-bg);font-weight:600;}
+tr.total td{background:#f4f5f7;font-weight:700;}
+.badge{display:inline-block;padding:1px 7px;border-radius:5px;font-size:10.5px;font-weight:700;white-space:nowrap;}
+.hot{background:var(--red-bg);color:var(--red);} .good{background:var(--green-bg);color:var(--green);}
+.warn{background:var(--amber-bg);color:var(--amber);} .info{background:var(--blue-bg);color:var(--blue);}
+.purple{background:var(--purple-bg);color:var(--purple);} .suren{background:#f1f5f9;color:#64748b;}
+.kol-top{background:var(--purple-bg);color:var(--purple);} .kol-mid{background:var(--soft-2);color:var(--primary);}
+.koc{background:var(--amber-bg);color:var(--amber);} .official{background:var(--blue-bg);color:var(--blue);}
+.warning-banner{background:#fffbeb;border:1px solid #fde68a;border-left:3px solid var(--amber);
+  border-radius:0 10px 10px 0;padding:13px 17px;margin:13px 0;font-size:13px;color:#78350f;}
+.data-source{background:#fafbfc;border:1px dashed var(--line);border-radius:10px;padding:14px 17px;
+  font-size:12.5px;color:var(--ink-3);margin-top:14px;line-height:1.8;}
+.mini{font-size:11.5px;color:var(--ink-3);line-height:1.7;margin:6px 0 0;}
+.ev{display:inline-block;padding:0 5px;border-radius:4px;font-size:10.5px;font-weight:700;vertical-align:1px;}
+.ev.hard{background:var(--green-bg);color:var(--green);} .ev.side{background:var(--blue-bg);color:var(--blue);}
+.ev.infer{background:var(--amber-bg);color:var(--amber);}
+.chain{display:flex;align-items:stretch;gap:0;margin:16px 0;flex-wrap:wrap;}
+.chain .node{flex:1;min-width:132px;background:#fcfcfd;border:1px solid var(--line);border-radius:10px;padding:12px 13px;position:relative;}
+.chain .node .st{font-size:10.5px;color:var(--ink-3);font-weight:700;letter-spacing:1px;}
+.chain .node .nm{font-size:13.5px;font-weight:750;margin-top:2px;}
+.chain .node .vl{font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.6;}
+.chain .node.ok{background:#f0fdf4;border-color:#bbf7d0;} .chain .node.bad{background:#fef2f2;border-color:#fecaca;}
+.chain .arrow{display:flex;align-items:center;justify-content:center;width:26px;color:var(--ink-3);font-size:16px;font-weight:700;}
+@media(max-width:880px){.chain{flex-direction:column;}.chain .arrow{width:auto;height:20px;transform:rotate(90deg);}}
+a{color:var(--primary);text-decoration:none;} a:hover{text-decoration:underline;}
+@media print{.toolbar{display:none;}section{break-inside:avoid;}.parthead{break-after:avoid;}}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="tname">函得仕 · 站外→站内 · 2026-07 复盘</span>
+  <button class="btn" id="editBtn" onclick="toggleEdit()">编辑</button>
+  <button class="btn" onclick="saveHTML()">保存 HTML</button>
+  <button class="btn" onclick="exportPDF()">导出 PDF</button>
+</div>
+
+<div class="wrap">
+
+<div class="hero">
+  <h1>函得仕 HEADTHINGS · 从站外种草到站内成交</h1>
+  <div class="sub">
+    复盘周期 2026-07-01 ~ 2026-07-31（自然月，31 天），对照 2026-06 与 2025-07<br>
+    数据源四套并行：乾坤仪站外内容分析（小红书）· CIA 淘宝天猫（旗舰店 seller_id 2217532387835）· 棱镜/天玑搜索投放平台 · 淘宝星任务后台笔记级归因
+  </div>
+  <div class="tags">
+    <span class="tag">站外 207 篇笔记</span>
+    <span class="tag">互动 4.72w</span>
+    <span class="tag">真实投放 10.91w</span>
+    <span class="tag">站内确收 92.16w</span>
+    <span class="tag">星任务实测 21 条</span>
+    <span class="tag">竞争集 13 品牌</span>
+  </div>
+  <div class="oneline">
+    一句话结论：7 月站外加量 54%、单位成本降 41%，但链路在最后一段断了——内容把人送进了搜索框和店铺，却送到了一条不成交的产品线上。<br>
+    该改的不是预算规模，是资源在<b>发膜与洗发水之间的配比</b>，以及考核指标从"互动/笔记数"换到"<b>进店成本 + 成交UV/进店</b>"。
+  </div>
+</div>
+
+<section>
+  <h3>读前必读：本看板的口径、可用与不可用</h3>
+  <p class="h2sub">四套数据源各有边界，混算会得出相反结论。以下五条是全文统一约定，后文不再重复。</p>
+  <div class="trend-grid">
+    <div class="tcard blue">
+      <h4>① 金额口径</h4>
+      站内店铺与类目 GMV 一律用<b>锁支付确收金额</b>（剔退款后，全文简称"确收"）。渠道拆分与搜索词归因因 CIA 表不支持确收字段，只能用<b>支付金额</b>，出现处一律标注。函得仕 7 月确收 92.16w / 支付 106.16w，比值 86.8%，两口径不可相加。
+    </div>
+    <div class="tcard green">
+      <h4>② 站外投放口径（已验证可用）</h4>
+      站外投放 = 乾坤仪对 92 篇商业笔记的预估报价合计 <b>109,145 元（10.91w）</b>。已用星任务后台 21 条笔记的<b>真实预算</b>逐条比对：真实 41,470 元 vs 平台预估 40,660 元，<b>吻合度 98.0%</b>，逐条 19/21 在 ±10% 内。因此本看板所有 CPE 与 ROI 分母均可信。
+    </div>
+    <div class="tcard red">
+      <h4>③ 已剔除的两个指标</h4>
+      <b>预估阅读量与互动率不再出现在本看板</b>。经与星任务真实阅读 UV 逐条比对，乾坤仪 predReadnum 是一个由互动量派生出的字段（≈互动 × 35），高估真实阅读 UV 5.71 倍，据此算出的"互动率 3.01%"只是 1/33 的数学倒数，不含任何跨品牌信息。详见附录 A。
+    </div>
+    <div class="tcard amber">
+      <h4>④ 产品线口径（本版重点校准）</h4>
+      产品线一律用<b>平台品类标签</b>（洗发水 / 护发素·发膜 / 头皮护理），两月覆盖率同为 72%，可跨品牌可跨月比较；另有按笔记标题自建的辅口径，出现处一律标注。<b>关键约定：说"主投哪条线"时必须先说清是"条数口径"还是"金额口径"——7 月这两个口径给出相反答案（条数是洗发水，金额是发膜），全文凡出现"配比"字样均指条数配比。</b>另须知：品类标签只在聚合接口内存在，逐篇明细里 categoryName 对 207 篇全部为空，故该口径<b>无法逐篇复核</b>。详见 2.5.1。
+    </div>
+    <div class="tcard purple">
+      <h4>⑤ 证据分级</h4>
+      全文每条定量断言标注三级：<span class="ev hard">硬数据</span> 平台直接返回或逐条加总可复算；<span class="ev side">旁证</span> 口径不完全对齐、只支持方向判断；<span class="ev infer">逻辑推演</span> 基于回归或算术外推，不构成因果、不作结算依据。
+    </div>
+  </div>
+</section>
+
+<div class="parthead">
+  <div class="pn">PART 1</div>
+  <h2>7 月发生了什么</h2>
+  <div class="pd">先给结论与记分卡。这一部分只回答"结果是什么"，不解释原因。</div>
+</div>
+
+<section>
+  <h3>1.1 记分卡</h3>
+  <p class="h2sub">站外 6 项、站内 4 项、笔记级实测 4 项，全部为 2026-07 自然月口径</p>
+  <div class="stats-grid">
+    <div class="stat"><div class="value">207</div><div class="label">站外种草笔记（篇）</div><div class="change up">环比 +54.5%｜日均 6.7 篇</div></div>
+    <div class="stat"><div class="value">4.72w</div><div class="label">互动总量（赞+藏+评）</div><div class="change up">环比 +53.8%｜日均 1522</div></div>
+    <div class="stat"><div class="value">228</div><div class="label">单篇均互动</div><div class="change neutral">6 月 229 → 纹丝未动</div></div>
+    <div class="stat"><div class="value">10.91w</div><div class="label">真实投放（元）</div><div class="change down">环比 −9.2%｜均条 1186 元</div></div>
+    <div class="stat"><div class="value">2.31</div><div class="label">CPE 单次互动成本（元）</div><div class="change up">6 月 3.92 元｜−41.1%</div></div>
+    <div class="stat"><div class="value">14</div><div class="label">爆文数（互动 ≥ 1000）</div><div class="change up">环比 +40.0%｜爆文率 6.8%</div></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat blue"><div class="value">92.16w</div><div class="label">站内店铺确收 GMV</div><div class="change up">同比 +385.7%｜环比 −58.1%</div></div>
+    <div class="stat blue"><div class="value">88.6%</div><div class="label">发膜类目占店铺确收</div><div class="change up">81.61w｜同比 +707%</div></div>
+    <div class="stat blue"><div class="value">7.47%</div><div class="label">搜索渠道转化率</div><div class="change up">同比 +2.29pp｜环比 +1.39pp</div></div>
+    <div class="stat blue"><div class="value">64.0%</div><div class="label">星任务进店中搜索占比</div><div class="change up">6 月 38.6%｜+25.4pp</div></div>
+  </div>
+  <p class="mini">站外基础量为逐篇加总 <span class="ev hard">硬数据</span>：互动 47,225 = 赞 30,062 + 藏 13,435 + 评 3,728。平台聚合接口返回 47,211，与逐篇加总差 14（0.03%），本看板正文用逐篇值，竞争集份额表沿用平台聚合值以保证与其余 12 家同源。</p>
+</section>
+
+<section>
+  <h3>1.2 六条结论</h3>
+  <p class="h2sub">每条都可回溯到 Part 2 的具体数据与图表，此处只给判断</p>
+
+  <div class="conclusion">
+    <b>结论一：加量 54%，单位效率原地不动。</b>笔记 134 → 207 篇（+54%）、互动 3.07w → 4.72w（+54%），单篇均互动 229 → 228。这是本月唯一<b>不依赖任何分母、不受竞争集名单影响</b>的硬事实 <span class="ev hard">硬数据</span>——多铺出来的 73 篇笔记，没有换来任何单位效率进步。同期投放反而降 9.2%，CPE 从 3.92 元压到 2.31 元，所以"成本"这条线是真的改善了，"效率"这条线没有。
+  </div>
+
+  <div class="conclusion">
+    <b>结论二：站内的钱和站外的预算都在发膜，只有笔记条数在洗发水。</b>三个口径要分开说。<b>站内</b>：发膜类目吃掉 88.6% 的确收（81.61w，同比 +707%），洗发水只剩 9.2%（8.52w，买家数同比 −7.7%）<span class="ev hard">硬数据</span>。<b>站外预算</b>：发膜不弱于洗发水——平台品类口径 发膜 7.10w vs 洗发水 7.68w（近乎持平），逐篇核算的可定线笔记里发膜拿 55.4%，星任务 21 条真实付款 4.15w 更是 100% 发膜，占全月商业投放 10.91w 的 38.0%<span class="ev hard">硬数据</span>。<b>站外条数</b>：这才是失衡的地方——洗发水 97 篇 vs 发膜 46 篇，7 月新增的 54 篇里 41 篇压在洗发水。发膜单篇均互动 469、洗发水 289，发膜效率高 62%，而增量几乎全给了低效线。<b>所以本月的结构问题不是"钱投错了线"，是"便宜的量铺在了低效线上，把均值和链路一起稀释了"</b>——发膜均条报价约 2,012 元、洗护线只 726 元，单条价差 2.8 倍，这就是"预算在发膜、条数在洗发水"能同时成立的原因。校准过程见 2.5.1。
+  </div>
+
+  <div class="conclusion">
+    <b>结论三：笔记级实测 ROI 2.37，但近一半预算落在几乎不产出的笔记上。</b>星任务后台 21 条笔记（占 207 篇的 10.1%、占 46 篇发膜笔记的 45.7%）真实预算 4.15w、任务商品站内成交 9.81w，任务 ROI 2.37 <span class="ev hard">硬数据</span>。拆开看：ROI ≥ 2 的 6 条吃 31.3% 预算产出 79.8% GMV；<b>ROI &lt; 0.6 的 8 条吃掉 44.3% 预算，只产出 6.4% GMV</b>。问题不在"投得少"，在"投得散"。
+  </div>
+
+  <div class="conclusion amber">
+    <b>结论四：互动不是中间变量，看了不等于会买。</b>四条互动量几乎相同（1,193–1,411）、报价也几乎相同（2,200–2,750 元）的笔记，成交 UV 分别是 466、21、19、6，ROI 从 16.19 到 0.19 <span class="ev hard">硬数据</span>。日粒度上，站外互动与站内搜索<b>访客</b>相关 r=0.617，与搜索<b>买家数</b>相关只有 r=0.127。因此以互动量或 CPE 作为种草考核指标是失效的，必须换成进店成本与成交 UV/进店。
+  </div>
+
+  <div class="conclusion blue">
+    <b>结论五：站外只生产品牌词搜索，不生产品类词。</b>品牌词簇存量占搜索商品浏览 61.8%，但回归口径下站外驱动的搜索增量里品牌词占 <b>88.8%</b>，富集 1.44 倍 <span class="ev infer">逻辑推演</span>。棱镜第四数据源在完全独立的分类器口径上给出同向结果：函得仕搜索成交里品牌意图占 68.55%，发膜品类大盘只有 37.82% <span class="ev hard">硬数据</span>。这条链路的产物是"直接搜品牌名的人"，而不是品类需求。
+  </div>
+
+  <div class="conclusion">
+    <b>结论六：单月现金流口径不回本，两条独立算法收敛在 0.38。</b>用"访客 → 转化率 → 客单"三步推得直接 ROI 0.37，用搜索词自带成交额一步不假设转化率推得 0.38 <span class="ev infer">逻辑推演</span>。星任务口径的任务 ROI 2.37 与之不矛盾——前者衡量全站外内容对全店搜索的边际贡献，后者只算 21 条挂了任务商品的笔记，分母小 4 倍、分子只认任务商品。两个数字回答的是两个问题，见 2.6。
+  </div>
+</section>
+
+<section>
+  <h3>1.3 站内基本盘：三期对照</h3>
+  <p class="h2sub">口径：店铺与类目为确收，搜索渠道金额为支付（CIA 渠道表不支持确收字段）</p>
+  <table>
+    <thead><tr><th>周期</th><th>店铺确收 GMV</th><th>搜索访客 ipvuv</th><th>搜索支付金额</th><th>搜索支付买家</th><th>搜索转化率</th><th>搜索客单（支付）</th></tr></thead>
+    <tbody>
+      <tr><td>2025 年 7 月</td><td>18.98w</td><td>1.997w</td><td>9.44w</td><td>1035</td><td>5.18%</td><td>91.2 元</td></tr>
+      <tr><td>2026 年 6 月（含 618）</td><td>219.86w</td><td>6.553w</td><td>36.13w</td><td>3987</td><td>6.08%</td><td>90.6 元</td></tr>
+      <tr class="me"><td>2026 年 7 月</td><td>92.16w</td><td>5.962w</td><td>36.66w</td><td>4454</td><td>7.47%</td><td>82.3 元</td></tr>
+      <tr class="total"><td>同比变化</td><td>+385.7%</td><td>+198.6%</td><td>+288.4%</td><td>+330.3%</td><td>+2.29pp</td><td>−9.8%</td></tr>
+      <tr class="total"><td>环比变化</td><td>−58.1%</td><td>−9.0%</td><td>+1.5%</td><td>+11.7%</td><td>+1.39pp</td><td>−9.2%</td></tr>
+    </tbody>
+  </table>
+  <div class="insight-card">
+    <b>7 月是一个天然的干净实验窗口。</b>达播支付金额从 6 月的 201.37w 掉到 4.07w（−98%），最大的付费变量被抽走了，全店确收从 219.86w 掉到 92.16w，几乎全部由达播撤退解释 <span class="ev hard">硬数据</span>。在这个背景下，<b>搜索是唯一逆势变强的入口</b>：支付微增 1.5%、买家数 +11.7%、转化率升到 7.47%。这意味着 7 月站外种草的效果，可以在一个几乎没有其他付费噪声的环境里被观察。
+  </div>
+  <h4>渠道结构（支付口径）</h4>
+  <table>
+    <thead><tr><th>渠道</th><th>2026-07 支付</th><th>7 月买家数</th><th>2026-06 支付</th><th>2025-07 支付</th><th>角色判读</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td>手淘店铺</td><td>36.71w</td><td>3823</td><td>39.26w</td><td>8.29w</td><td>品牌意图承接</td></tr>
+      <tr class="top2"><td>搜索</td><td>36.66w</td><td>4454</td><td>36.13w</td><td>9.44w</td><td><span class="badge good">站外种草主承接口</span></td></tr>
+      <tr class="top3"><td>百亿补贴</td><td>35.73w</td><td>2096</td><td>19.99w</td><td>—</td><td>价格流量放大</td></tr>
+      <tr><td>淘客</td><td>14.87w</td><td>1571</td><td>57.81w</td><td>3.29w</td><td>冲量工具</td></tr>
+      <tr><td>淘金币</td><td>13.02w</td><td>1189</td><td>19.06w</td><td>1.11w</td><td>补贴场</td></tr>
+      <tr><td>推荐 + 首页猜你喜欢</td><td>8.54w</td><td>1296</td><td>16.71w</td><td>2.05w</td><td>算法流量</td></tr>
+      <tr><td>直播合计</td><td>5.84w</td><td>648</td><td>204.65w</td><td>1.20w</td><td><span class="badge warn">环比 −97.1%</span></td></tr>
+      <tr><td>　其中达播</td><td>4.07w</td><td>543</td><td>201.37w</td><td>1.02w</td><td>基本停投</td></tr>
+      <tr><td>　其中店播</td><td>1.77w</td><td>110</td><td>3.28w</td><td>0.18w</td><td>未建能力</td></tr>
+      <tr><td>限时秒杀</td><td>2.97w</td><td>2708</td><td>2.38w</td><td>1.77w</td><td>低价引流（客单 11 元）</td></tr>
+      <tr><td>品牌新享</td><td>0.06w</td><td>4</td><td>—</td><td>12.32w</td><td>去年最大来源，已归零</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion">
+    <b>这家店的流量底座已经换了。</b>搜索 36.66w + 手淘店铺 36.71w = 73.37w，占全店支付的 69.1%；去年 7 月最大来源"品牌新享"（12.32w）今年已归零 <span class="ev hard">硬数据</span>。函得仕现在靠品牌意图吃饭，不再靠达播吃饭——站外种草不是加分项，而是唯一还在给新客池注水的阀门。
+  </div>
+  <p class="mini">口径提示：本表为支付口径，与 92.16w 确收不可相加。"直播合计"金额恰等于达播 4.07w + 店播 1.77w，但买家数因跨场景去重，合计 648 小于两者相加的 653。渠道 × 类目交叉、按新老客分组两类拆分在 CIA 侧不可得，见附录 D。</p>
+</section>
+
+<section>
+  <h3>1.4 逐日节奏：前平后翘，月末冲量</h3>
+  <p class="h2sub">柱 = 当日互动，实线 = 当日笔记数，虚线 = 其中商业笔记数</p>
+  <div class="full-chart"><canvas id="ch_daily"></canvas></div>
+  <div class="conclusion">
+    全月呈"前平后翘"。7 月最后 5 天（27–31 日）合计互动 2.01w，占全月 <b>42.7%</b>，其中 27 日单日 5,758 为峰值；上半月 1–5 日几乎空转（5 天合计 825 互动）<span class="ev hard">硬数据</span>。这条曲线说明排期集中在月中到月末，与暑期洗护旺季、双 11 前的内容储备节点重合。它同时是后文所有日粒度相关性分析的基础序列——正因为投放节奏本身波动剧烈，站外与站内的日间联动才有可辨识的信号。
+  </div>
+</section>
+
+<div class="parthead">
+  <div class="pn">PART 2</div>
+  <h2>为什么会这样：一条链路，四个数据源</h2>
+  <div class="pd">把站外内容到站内成交拆成四段，每段用不同系统的数据独立验证。链路在哪一段变窄、在哪一段断掉，决定了 8 月该改什么。</div>
+</div>
+
+<section>
+  <h3 class="plain">链路总览</h3>
+  <div class="chain">
+    <div class="node ok"><div class="st">STAGE 1</div><div class="nm">内容 → 被看见</div><div class="vl">207 篇 → 互动 4.72w<br>腰部+腰尾 46% 人出 79% 互动</div></div>
+    <div class="arrow">›</div>
+    <div class="node ok"><div class="st">STAGE 2</div><div class="nm">被看见 → 搜品牌词</div><div class="vl">r = 0.649<br>增量里品牌词占 88.8%</div></div>
+    <div class="arrow">›</div>
+    <div class="node ok"><div class="st">STAGE 3</div><div class="nm">搜品牌词 → 进店</div><div class="vl">进店中搜索占比<br>38.6% → 64.0%</div></div>
+    <div class="arrow">›</div>
+    <div class="node bad"><div class="st">STAGE 4</div><div class="nm">进店 → 成交</div><div class="vl">断点在这里<br>成交UV/进店 12.95% → 11.20%</div></div>
+  </div>
+  <div class="conclusion">
+    <b>前三段都是通的，第四段变窄。</b>站外内容确实把人搬进了搜索框（Stage 2），搬进来的流量也确实主要落在搜索入口（Stage 3，星任务口径下进店中搜索占比从 38.6% 抬到 64.0%）。但同一批人的成交转化在下降：星任务同口径发膜笔记的成交 UV/进店从 12.83% 掉到 11.20%，进店成本从 2.83 元升到 3.78 元 <span class="ev hard">硬数据</span>。<b>问题不在"没人来"，在"来的人不买"</b>——而后文 2.5 会证明，"不买"的机械原因是内容把人送到了一条不成交的产品线上。
+  </div>
+</section>
+
+<section>
+  <h3>2.1 Stage 1｜内容 → 被看见：谁在看，什么形式有效</h3>
+  <p class="h2sub">134 位种草达人中 128 位可映射粉丝层级，余 6 位为品牌自运营/企业号</p>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_tier"></canvas></div>
+    <div class="chart-container"><canvas id="ch_tierBar"></canvas></div>
+  </div>
+  <table>
+    <thead><tr><th>粉丝层级</th><th>分层判定</th><th>达人数</th><th>人数占比</th><th>互动总量</th><th>互动占比</th><th>人均互动</th><th>效率评价</th></tr></thead>
+    <tbody>
+      <tr><td>10w-50w</td><td><span class="badge kol-top">头部达人</span></td><td>1</td><td>0.8%</td><td>1358</td><td>2.9%</td><td>1358</td><td>单点最高</td></tr>
+      <tr class="top1"><td>1w-10w</td><td><span class="badge kol-mid">腰部达人</span></td><td>28</td><td>21.9%</td><td>19610</td><td>41.8%</td><td>700</td><td><span class="badge good">主力引擎</span></td></tr>
+      <tr class="top2"><td>5000-1w</td><td><span class="badge kol-mid">腰尾达人</span></td><td>31</td><td>24.2%</td><td>17449</td><td>37.2%</td><td>563</td><td><span class="badge good">性价比最优</span></td></tr>
+      <tr><td>1000-5000</td><td><span class="badge koc">KOC</span></td><td>47</td><td>36.7%</td><td>8306</td><td>17.7%</td><td>177</td><td><span class="badge warn">量大效率低</span></td></tr>
+      <tr><td>&lt;1000</td><td><span class="badge suren">素人</span></td><td>21</td><td>16.4%</td><td>148</td><td>0.3%</td><td>7</td><td><span class="badge hot">近乎无效</span></td></tr>
+      <tr><td>企业号/官号</td><td><span class="badge official">品牌自运营</span></td><td>6</td><td>—</td><td>298</td><td>0.6%</td><td>50</td><td>阵地薄弱</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion">
+    <b>59 位腰部 + 腰尾达人（占人数 46%）撑起 79% 的互动，是唯一被验证过的效率区</b> <span class="ev hard">硬数据</span>。而 68 位 KOC + 素人（占人数 53%）只贡献 18%，其中 21 位素人 21 篇笔记合计 148 互动，人均 7——这部分预算与运营精力接近沉没成本。头部只有 1 位（10w-50w），且是自然发布而非投放拿下的，说明品牌在头部达人层完全没有布局，7 月声量天花板由此被锁死。
+  </div>
+  <p class="mini">分层表六档互动合计 47,169，与逐篇加总 47,225 差 56，来自 4 篇 userAttribute 字段为空的笔记 <span class="ev hard">硬数据</span>。达人账号类型上美妆号占 52.3%、美容个护号仅 8.4%——投放主要买在"泛美妆"人群里，而防脱/头皮是问题解决型需求，健康养生（7.7%）与美容个护垂类占比明显偏低。</p>
+
+  <h4>内容形式：图文的单篇效率是视频的 5.7 倍，但不能因此否掉视频</h4>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_type"></canvas></div>
+    <div class="chart-container"><canvas id="ch_starForm"></canvas></div>
+  </div>
+  <div class="conclusion amber">
+    平台侧的形式对比很悬殊：75 篇视频（占 36% 的量）只换来 4,267 互动（占 9%），单篇均互动 57；132 篇图文均互动 325，是视频的 5.7 倍 <span class="ev hard">硬数据</span>。<b>但星任务的笔记级实测给出了一个反例</b>：7 月唯一一条视频形态的"发膜实测"（达人阿秋，报价 4,400 元，全月最贵单条）真实互动 1,292、进店 1,472、成交 UV 223，任务 ROI 4.46，是全月第二高 <span class="ev hard">硬数据</span>。所以准确的判断是：<b>低成本铺量型视频无效，高成本实测型视频有效</b>——7 月 75 篇视频里绝大多数属于前者。下月不是"砍掉视频"，是砍掉均价千元级的走量视频、保留头部实测视频。
+  </div>
+  <h4>内容形态 × 效率：真正解释效率下滑的是"单价下沉"</h4>
+  <table>
+    <thead><tr><th>内容形态（星任务后台原始标签）</th><th>月份</th><th>条数</th><th>预算</th><th>均条价</th><th>互动</th><th>进店</th><th>进店成本</th><th>成交UV</th><th>任务 ROI</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td>图文-到货分享 ZF</td><td>6 月</td><td>9</td><td>2,684 元</td><td>298 元</td><td>892</td><td>4,724</td><td><b>0.57 元</b></td><td>537</td><td><b>21.24</b></td></tr>
+      <tr class="top2"><td>图文-效果直推</td><td>6 月</td><td>2</td><td>11,550 元</td><td>5,775 元</td><td>2,197</td><td>8,499</td><td><b>1.36 元</b></td><td>1,206</td><td><b>8.21</b></td></tr>
+      <tr class="top3"><td>视频-口碑分享单推</td><td>6 月</td><td>2</td><td>7,203 元</td><td>3,602 元</td><td>266</td><td>4,174</td><td>1.73 元</td><td>557</td><td>6.16</td></tr>
+      <tr><td>图文-3 大爆款</td><td>6 月</td><td>3</td><td>11,440 元</td><td>3,813 元</td><td>2,342</td><td>3,353</td><td>3.41 元</td><td>637</td><td>5.23</td></tr>
+      <tr><td>图文-合集 ZF</td><td>6 月</td><td>20</td><td>5,594 元</td><td>280 元</td><td>2,047</td><td>2,557</td><td>2.19 元</td><td>354</td><td>2.02</td></tr>
+      <tr><td>视频-效果直推</td><td>6 月</td><td>2</td><td>28,600 元</td><td>14,300 元</td><td>4,893</td><td>3,453</td><td>8.28 元</td><td>415</td><td><span class="badge hot">0.80</span></td></tr>
+      <tr><td>图文-单推（洗发水线）</td><td>6 月</td><td>16</td><td>32,978 元</td><td>2,061 元</td><td>12,523</td><td>5,931</td><td>5.56 元</td><td>562</td><td><span class="badge hot">0.37</span></td></tr>
+      <tr class="me"><td>视频-发膜实测</td><td>7 月</td><td>1</td><td>4,400 元</td><td>4,400 元</td><td>1,292</td><td>1,472</td><td>2.99 元</td><td>223</td><td><b>4.46</b></td></tr>
+      <tr class="me"><td>效果直推</td><td>7 月</td><td>9</td><td>22,000 元</td><td>2,444 元</td><td>7,581</td><td>6,445</td><td>3.41 元</td><td>782</td><td>2.80</td></tr>
+      <tr class="me"><td>单推 ZF</td><td>7 月</td><td>6</td><td>3,410 元</td><td>568 元</td><td>2,019</td><td>1,572</td><td>2.17 元</td><td>70</td><td>1.76</td></tr>
+      <tr class="me"><td>真实使用好评</td><td>7 月</td><td>4</td><td>8,910 元</td><td>2,228 元</td><td>3,521</td><td>1,357</td><td>6.57 元</td><td>132</td><td>1.09</td></tr>
+      <tr class="me"><td>炸毛沙发本命发膜</td><td>7 月</td><td>1</td><td>2,750 元</td><td>2,750 元</td><td>1,411</td><td>122</td><td>22.54 元</td><td>21</td><td><span class="badge hot">0.42</span></td></tr>
+    </tbody>
+  </table>
+  <div class="insight-card">
+    <b>"效果直推"这一条形态跨月可比，它的变化解释了大半效率下滑：均条价从 5,775 元降到 2,444 元（−58%），进店成本从 1.36 元升到 3.41 元（+151%），ROI 从 8.21 掉到 2.80</b> <span class="ev hard">硬数据</span>。同一形态、同一产品线，把单条预算砍掉近六成后，每元钱换来的进店反而更贵——说明这个形态的效率来自能拿到高价档期的达人，不是来自内容模板本身。<b>把"跑通的模板 + 便宜的达人"当成可复制方案，是 7 月最贵的一个假设。</b>
+  </div>
+  <p class="mini">口径说明：形态标签为星任务后台原始 content_type 文本，6 月与 7 月命名规则不同（6 月带"图文-/视频-"前缀，7 月部分去掉），仅"效果直推"一项可严格跨月对齐，其余只作同月内横比 <span class="ev side">旁证</span>。6 月"图文-到货分享 ZF"的 ROI 21.24 属直发到货分享（人均 298 元、进店成本 0.57 元），是老客承接而非新客种草，不可作为种草效率标杆，详见 2.4。</p>
+
+  <h4>话题资产：沉淀在发膜，铺量在洗发水</h4>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_topic"></canvas></div>
+    <div class="chart-container">
+      <table style="font-size:12px;margin:0;">
+        <thead><tr><th>品牌话题</th><th>30 日新增笔记</th><th>30 日新增互动</th><th>话题累计浏览</th><th>定位</th></tr></thead>
+        <tbody>
+          <tr><td>#函得仕</td><td>113</td><td>4.13w</td><td>1685.9w</td><td>品牌主话题</td></tr>
+          <tr><td>#函得仕防脱洗发水</td><td>69</td><td>2.96w</td><td>55.8w</td><td>主推单品</td></tr>
+          <tr class="top1"><td>#函得仕发膜</td><td>52</td><td>2.50w</td><td><b>1767.3w</b></td><td><span class="badge good">高沉淀资产</span></td></tr>
+          <tr><td>#函得仕防脱精华</td><td>55</td><td>0.35w</td><td>13.5w</td><td><span class="badge warn">铺量无效</span></td></tr>
+          <tr><td>#函得仕控油蓬松洗发水</td><td>38</td><td>0.48w</td><td>1.8w</td><td><span class="badge hot">冷启失败</span></td></tr>
+          <tr><td>#函得仕罐装发膜</td><td>26</td><td>1.63w</td><td>467.4w</td><td>爆款延伸</td></tr>
+          <tr><td>#新年烫染就用函得仕发膜</td><td>14</td><td>0.39w</td><td>105.4w</td><td><span class="badge warn">节点话题过季</span></td></tr>
+          <tr><td>#函得仕次抛发膜</td><td>13</td><td>0.08w</td><td>2.4w</td><td>新形态试水</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="conclusion">
+    <b>#函得仕发膜 用一半的新增笔记做出接近主话题的互动，累计浏览 1767w、讨论 2643 条，是品牌唯一有厚度的话题资产</b>；而 #函得仕控油蓬松洗发水 38 篇新增只换 4,806 互动、累计浏览仅 1.8w，是本月投入产出比最差的一条线 <span class="ev hard">硬数据</span>。另有三个同义节点话题（#新年烫染 / #过年烫染 / #新年染烫就用函得仕发膜）在 7 月还有 21 篇新增，既拆散话题权重又不合时令，建议收敛为 1 个常青话题（#烫染修护就用函得仕发膜）+ 1 个季节话题（#夏天头皮控油）。
+  </div>
+  <p class="mini">口径提示：话题模块为平台<b>30 日新增</b>固定窗口（约 2026-07-18 ~ 08-16），与 207 篇自然月口径不可相加，只可读结构比例 <span class="ev side">旁证</span>。</p>
+</section>
+
+<section>
+  <h3>2.2 Stage 2｜被看见 → 搜品牌词：链路最扎实的一段</h3>
+  <div class="warning-banner">
+    <b>本节口径（先读再看数）：</b>数据来自 CIA 搜索词表（搜索关键词 × 叶子类目 × 日），把 7 月所有含"函得仕"的关键词合成一个<b>品牌词簇</b>。三个字段先说清：<b>搜索人气</b> = 该词下商品被曝光的次数；<b>ipv</b> = 由该词进店产生的商品浏览次数（与"搜索访客 ipvuv"不是一回事，后者是去重人数，同源不同粒度，本节份额比较一律 ipv 对 ipv）；<b>词归因成交</b> = 按搜索词归因的支付金额（该表无确收字段），与渠道表的搜索支付同源，可比份额、不可与确收相加。<br>
+    另有一处技术限制必须交代："品类词"（如"发膜""防脱洗发水"这类不含品牌名的词）在 CIA 侧无法直接取数——带非品牌词维度的提问会被路由到不含搜索词字段的渠道表而必然失败。因此本节所有"品类词及其他"数字都是残差算出来的：搜索渠道总量 − 品牌词簇。这是一个<b>总量准确、内部结构不可再拆</b>的口径。
+  </div>
+  <div class="stats-grid">
+    <div class="stat"><div class="value">0.617</div><div class="label">日互动 ↔ 搜索访客 相关系数</div><div class="change neutral">R²=0.38｜n=31 天</div></div>
+    <div class="stat"><div class="value">0.649</div><div class="label">日互动 ↔ 品牌词 ipv</div><div class="change up">高于搜索总量口径</div></div>
+    <div class="stat"><div class="value">61.8%</div><div class="label">品牌词占搜索商品浏览</div><div class="change neutral">ipv 5.26w / 8.52w</div></div>
+    <div class="stat"><div class="value">65.7%</div><div class="label">品牌词占搜索成交（支付）</div><div class="change up">24.09w / 36.66w｜环比 +9.3pp</div></div>
+    <div class="stat"><div class="value">88.8%</div><div class="label">站外驱动增量里品牌词占比</div><div class="change up">富集 1.44 倍</div></div>
+    <div class="stat"><div class="value">0.501</div><div class="label">日互动 ↔ 品牌词份额</div><div class="change up">互动越高，品牌词占比越高</div></div>
+  </div>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_map"></canvas></div>
+    <div class="chart-container"><canvas id="ch_scatter"></canvas></div>
+  </div>
+  <div class="conclusion">
+    <b>链路是通的，但通道很窄。</b>站外日互动与站内当日搜索访客相关 r = 0.617（R² = 0.38），即搜索访客的日间起伏约四成可由站外互动解释；滞后 2 天 r = 0.577、滞后 1 天 0.429、滞后 3 天 0.388——影响集中在当天到 48 小时内，衰减极快 <span class="ev hard">硬数据</span>。回归斜率 0.171，即<b>每 1000 次站外互动约换来 171 个站内搜索访客</b>；截距 1662 意味着"零内容日"仍有约 1662 UV/日的自然底盘（全月 5.15w，占 7 月搜索访客 5.96w 的 86.4%），故 7 月站外内容对搜索访客的归因增量约 8,080 UV（13.6%）<span class="ev infer">逻辑推演</span>。
+  </div>
+  <div class="conclusion blue">
+    <b>真正驱动站内动作的是互动量，不是笔记数。</b>同一组 31 天序列里，日笔记数与搜索访客只有 r = 0.315，商业笔记数 r = 0.460，互动量 r = 0.617 <span class="ev hard">硬数据</span>。<b>铺量本身几乎不产生站内搜索，被看见才产生。</b>这一条是"笔记数不该作为考核指标"最直接的证据。
+  </div>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_bw"></canvas></div>
+    <div class="chart-container"><canvas id="ch_bwmix"></canvas></div>
+  </div>
+  <div class="insight-card">
+    <b>把搜索拆成品牌词与品类词之后，关系更干净。</b>r 从 0.617 升到 0.649，回归斜率从 0.171（UV）变成每 1000 次站外互动约 +211 次品牌词商品浏览。更有说服力的是"增量归属"：品牌词簇全月 ipv 5.26w，占搜索渠道 8.52w 的 61.8%（存量份额）；但回归口径下站外驱动的搜索 ipv 增量 11,191 次里，品牌词占了 9,932 次，即 <b>88.8%</b>（增量份额），富集 1.44 倍 <span class="ev infer">逻辑推演</span>。换句话说：<b>站外内容几乎不生产品类词搜索，它生产的是"直接搜品牌名"的人。</b>
+  </div>
+  <h4>品牌词簇内部：钱和曝光并不在同一个词上</h4>
+  <table>
+    <thead><tr><th>词桶</th><th>词数</th><th>曝光份额</th><th>词归因成交份额</th><th>每万曝光成交</th><th>件单价</th><th>判读</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td>发膜词（函得仕发膜 / 胶原发膜 / 罐装 / 次抛…）</td><td>12</td><td>57.9%</td><td><b>65.4%</b></td><td><b>8,303 元</b></td><td>75.1 元</td><td><span class="badge good">效率与规模双高</span></td></tr>
+      <tr class="top2"><td>店铺 / 纯品牌词（函得仕、官方旗舰店、套盒）</td><td>6</td><td>20.0%</td><td>20.1%</td><td>7,409 元</td><td>74.0 元</td><td>最强意图</td></tr>
+      <tr><td>洗护词（非防脱：洗发水 / 护发素 / 洗发露）</td><td>11</td><td>11.1%</td><td>8.5%</td><td>5,616 元</td><td>80.0 元</td><td>效率约为发膜的 2/3</td></tr>
+      <tr><td>修护霜 / 胶原新品词</td><td>2</td><td>3.7%</td><td>3.2%</td><td>6,304 元</td><td>75.7 元</td><td>新品有词，量还小</td></tr>
+      <tr><td>防脱洗护词（防脱洗发水 / 防脱洗发露 / 防脱精华…）</td><td>7</td><td>3.3%</td><td><b>0.5%</b></td><td><b>1,096 元</b></td><td>88.4 元</td><td><span class="badge hot">仅为发膜的 1/7.6</span></td></tr>
+      <tr><td>其他小词（头皮精华 + 小样试用 + 超头残留 + 无法归类）</td><td>22</td><td>4.1%</td><td>2.3%</td><td>4,120 元</td><td>—</td><td>含 17 个零成交词</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion amber">
+    <b>一个词撑起半个品牌，而站外投放正好投在效率最低的那个词上。</b>"函得仕发膜"单个组合词吃掉词簇曝光的 51.5%（17.07w）与词归因成交的 59.0%（14.22w 支付）；防脱洗护词全月 10,481 次曝光只换来 1,149 元成交、13 件，每万曝光成交 1,096 元，是发膜词（8,303 元）的 1/7.6 <span class="ev hard">硬数据</span>。而站外 7 月把 90 篇笔记投给了防脱洗发水（内容母题口径）。<b>站外确实把人搬进了搜索框，但搬到了一个不成交的词上</b>——这是 2.5 那个"内容与生意错配"在词层面的机制解释。
+  </div>
+  <div class="trend-grid">
+    <div class="tcard green">
+      <h4>最硬的一条搬词证据</h4>
+      关键词表里逐字出现了 <b>🍑🔍函得仕防脱洗发水</b>（199 次曝光、0 成交）和 <b>函得仕防脱洗发水 #</b>（128 次曝光、0 成交）<span class="ev hard">硬数据</span>——用户把小红书笔记标题连 emoji、连井号一起复制进了淘宝搜索框。这是站外驱动站内搜索最直接的证据，同时也再次说明这条链路的落点是零成交词。
+    </div>
+    <div class="tcard amber">
+      <h4>心智还挂在超头身上</h4>
+      达播 6 月 201.37w、7 月只剩 4.07w，几乎停投；但"函得仕发膜李佳琦""李佳琦直播间函得仕"等 4 个词仍有 1,351 次曝光、1,092 元成交 <span class="ev hard">硬数据</span>。停投一个月，品牌记忆的锚点还是那个直播间，不是品牌自己。另有小样试用类 9 个词 5,520 次曝光、成交 116 件但件单价仅 13.2 元——一部分种草流量被引导到"先领个小样"而不是购买。
+    </div>
+    <div class="tcard blue">
+      <h4>7 月投放最站得住的一项贡献</h4>
+      把 6 月末的品牌词衰减扭回来了。6→7 月品牌词簇曝光日均略降（11,018 → 10,685，−3.0%），但 ipv 日均 1,602 → 1,698（+5.9%）、词归因成交日均 6,791 → 7,772（+14.4%）；关键是内部走势——<b>6 月逐旬衰减（ipv 日均 1872 → 1761 → 1174），7 月逆转为逐旬上行（1532 → 1722 → 1825）</b>，品牌词占搜索成交份额同期从 56.4% 升到 65.7%（+9.3pp）<span class="ev hard">硬数据</span>。
+    </div>
+    <div class="tcard purple">
+      <h4>上行确实跟着互动走</h4>
+      上旬互动 965/日 → 品牌词份额 59.4%；中旬 1,241/日 → 60.7%；下旬 2,283/日 → 64.6%，三旬单调递增。换成高低日对照：互动 TOP10 日品牌词份额 65.0%、BOTTOM10 日 60.4%，日粒度 r = 0.501 <span class="ev hard">硬数据</span>。"站外只影响品牌词、不影响品类词"这条判断在<b>旬度、日度、增量三个口径上一致成立</b>。
+    </div>
+  </div>
+  <h4>换一个系统再验一遍：棱镜分类器口径，以及第一次有了大盘基准</h4>
+  <p class="h2sub">第四数据源 = 棱镜/天玑搜索投放平台，用平台自己的搜索意图分类器，与 CIA 的"含品牌名词簇"是两套独立方法</p>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_prism"></canvas></div>
+    <div class="chart-container"><canvas id="ch_prismuv"></canvas></div>
+  </div>
+  <table>
+    <thead><tr><th>搜索意图</th><th>函得仕成交占比</th><th>发膜品类大盘占比</th><th>差值</th><th>判读</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td>品牌意图</td><td><b>68.55%</b></td><td>37.82%</td><td><span class="badge good">+30.73pp</span></td><td>品牌词依赖度远高于大盘</td></tr>
+      <tr class="top2"><td>品类意图</td><td>17.90%</td><td>38.24%</td><td><span class="badge hot">−20.34pp</span></td><td>几乎吃不到品类需求</td></tr>
+      <tr><td>其他</td><td>8.66%</td><td>13.91%</td><td>−5.25pp</td><td>—</td></tr>
+      <tr><td>产品意图</td><td>0.14%</td><td>5.68%</td><td>−5.54pp</td><td>产品词心智未建立</td></tr>
+      <tr><td>店铺意图</td><td>3.49%</td><td>2.74%</td><td>+0.75pp</td><td>—</td></tr>
+      <tr><td>寻址类</td><td>1.25%</td><td>1.35%</td><td>−0.10pp</td><td>—</td></tr>
+      <tr><td>对话咨询 / 知识百科</td><td>0</td><td>0.27%</td><td>−0.27pp</td><td>长尾问答无覆盖</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion green">
+    <b>两套完全独立的方法给出同向结论，这条判断因此可以当结论用。</b>CIA 侧"含品牌名词簇占搜索成交 65.7%"与棱镜侧"分类器判定品牌意图占 68.55%"相差 2.85pp，且棱镜与 CIA 的成交金额对账偏差 0.00% <span class="ev hard">硬数据</span>。更重要的是棱镜第一次提供了<b>大盘基准</b>：发膜品类大盘的品牌意图只占 37.82%，函得仕是它的 1.81 倍——这不是"品牌力强"，而是<b>函得仕在品类需求池里几乎没有存在感</b>，所有生意都来自已经知道这个牌子的人。<br>
+    全月口径的剪刀差更直观：品牌意图占搜索 UV 26.74%、占成交 68.31%，每 UV 成交 4.76 元；品类意图占 UV 47.62%、占成交 17.47%，每 UV 成交 0.68 元，<b>品牌意图 UV 的成交价值是品类意图的 7.0 倍</b>。
+  </div>
+  <p class="mini">口径说明：大盘 = 叶子类目"发膜/蒸汽发膜/焗油膏"（类目路径 快消→个护→美护发），大盘侧另有"风控词"一格金额为 0，故大盘 9 格、函得仕 8 格；函得仕侧按店铺名 like '%函得仕%' 匹配 seller_id。同窗口对照表为 7/1–7/7（棱镜 31 天窗口两次超时，只能切 7 天窗口串行取数），剪刀差为 7 月全月。棱镜的搜索 UV 在不同意图之间不可加总去重（同一个人既搜品牌词又搜品类词会被两边各计一次），故 UV 占比只能读作"意图曝光结构"、不能读作"人群结构"；本节所有强结论一律建立在成交金额口径上 <span class="ev side">旁证</span>。</p>
+</section>
+
+<section>
+  <h3>2.3 Stage 3｜搜品牌词 → 进店：搜索接管了进店结构</h3>
+  <p class="h2sub">口径：星任务后台默认归因窗，同口径发膜笔记（6 月 19 条 vs 7 月 21 条），这是唯一能看到"某条笔记带来多少进店"的数据源</p>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_starSrch"></canvas></div>
+    <div class="chart-container">
+      <table style="font-size:12.5px;margin:0;">
+        <thead><tr><th>同口径发膜笔记</th><th>2026-06</th><th>2026-07</th><th>变化</th></tr></thead>
+        <tbody>
+          <tr><td>条数</td><td>19</td><td>21</td><td>+2</td></tr>
+          <tr><td>真实预算</td><td>6.74w</td><td>4.15w</td><td>−38.4%</td></tr>
+          <tr><td>互动 UV</td><td>13,240</td><td>15,824</td><td>+19.5%</td></tr>
+          <tr><td>CPE</td><td>5.09 元</td><td><b>2.62 元</b></td><td><span class="badge good">−48.5%</span></td></tr>
+          <tr><td>进店 UV</td><td>23,843</td><td>10,968</td><td>−54.0%</td></tr>
+          <tr class="top1"><td>进店成本</td><td>2.83 元</td><td><b>3.78 元</b></td><td><span class="badge hot">+33.6%</span></td></tr>
+          <tr class="top2"><td>进店中搜索占比</td><td>30.8%</td><td><b>64.0%</b></td><td><span class="badge info">+33.2pp</span></td></tr>
+          <tr><td>成交 UV / 进店</td><td>12.83%</td><td>11.20%</td><td>−1.63pp</td></tr>
+          <tr><td>任务商品成交 GMV</td><td>24.42w</td><td>9.81w</td><td>−59.8%</td></tr>
+          <tr><td>任务 ROI</td><td>3.62</td><td>2.37</td><td>−34.5%</td></tr>
+          <tr><td>客单</td><td>116 元</td><td>108 元</td><td>−6.9%</td></tr>
+          <tr><td>新客占任务 GMV</td><td>56.3%</td><td><b>65.6%</b></td><td><span class="badge good">+9.3pp</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="conclusion">
+    <b>CPE 与进店成本第一次分道扬镳，这是本月最重要的一个信号。</b>同一批发膜笔记，CPE 从 5.09 元降到 2.62 元（−48.5%），但进店成本从 2.83 元升到 3.78 元（+33.6%）<span class="ev hard">硬数据</span>。<b>互动变便宜了，进店变贵了。</b>如果只看 CPE，7 月是一次成功的降本；只有把进店成本摆出来，才能看到每换一个真实到店的人反而多花了三分之一的钱。这也直接说明：以 CPE 作为种草结算与考核指标，会系统性地奖励错误的投放。
+  </div>
+  <div class="conclusion blue">
+    <b>进店中搜索占比从 30.8% 抬到 64.0%，是达播撤退后的必然结果，也是站外链路真实起作用的证据。</b>6 月有 201.37w 的达播支付在制造大量非搜索进店；7 月达播基本归零，进店来源结构因此高度集中到搜索 <span class="ev hard">硬数据</span>。两件事叠在一起看：站内搜索转化率同期从 6.08% 升到 7.47%，新客占任务 GMV 从 56.3% 升到 65.6%——<b>7 月这批内容承接的是更纯粹的新客搜索需求</b>，质量并不差，量级掉下来是因为最大的付费引擎被抽走了。
+  </div>
+  <p class="mini">星任务口径边界：任务 ROI = 任务商品站内成交 GMV ÷ 星任务预算，不含站外成交、内容制作费与派样成本，也不是全店归因。21 条笔记覆盖 207 篇的 10.1%、46 篇发膜笔记的 45.7%，其结论只能代表<b>发膜报备与直发这两类被挂了任务商品的内容</b>，不能外推到 115 篇自然笔记 <span class="ev side">旁证</span>。另需注意归因成熟度：后台标注"内容回传时间 7.1-7.30 / uv 统计时间 7.1-8.15"，6 月内容已成熟约 2.5 个月、7 月内容仅约 2 周，因此 7 月数字是<b>偏保守的下限</b>——按 30 日归因窗，7 月任务 GMV 只再增 5.7%（→10.37w，ROI 2.50），6 月增 12.8%，说明成熟度差异对本月结论的影响有限但方向上仍利于 7 月。</p>
+</section>
+
+<section>
+  <h3>2.4 Stage 4｜进店 → 成交：断点在这里</h3>
+  <p class="h2sub">21 条笔记逐条实测，这是全套数据里唯一能把"某条笔记"和"某笔成交"连起来的口径</p>
+  <div class="full-chart"><canvas id="ch_starROI"></canvas></div>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_starScatter"></canvas></div>
+    <div class="chart-container"><canvas id="ch_funnel"></canvas></div>
+  </div>
+  <h4>最关键的一张对照表：互动几乎一样，成交差 78 倍</h4>
+  <table>
+    <thead><tr><th>达人</th><th>报价</th><th>互动 UV</th><th>进店 UV</th><th>加购</th><th>成交 UV</th><th>任务 GMV</th><th>任务 ROI</th><th>进店成本</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td>细思鼻孔</td><td>2,530 元</td><td>1,223</td><td><b>2,548</b></td><td>1,035</td><td><b>466</b></td><td>40,968 元</td><td><b>16.19</b></td><td><b>0.99 元</b></td></tr>
+      <tr><td>是卷卷呀</td><td>2,750 元</td><td>1,411</td><td>122</td><td>45</td><td>21</td><td>1,162 元</td><td><span class="badge hot">0.42</span></td><td>22.54 元</td></tr>
+      <tr><td>金知知</td><td>2,530 元</td><td>1,250</td><td>957</td><td>865</td><td><b>12</b></td><td>523 元</td><td><span class="badge hot">0.21</span></td><td>2.64 元</td></tr>
+      <tr><td>无聊熊。</td><td>2,420 元</td><td>1,252</td><td>156</td><td>72</td><td><b>6</b></td><td>453 元</td><td><span class="badge hot">0.19</span></td><td>15.51 元</td></tr>
+      <tr><td>挖宝战士</td><td>2,200 元</td><td>1,193</td><td>844</td><td>736</td><td>19</td><td>1,280 元</td><td><span class="badge hot">0.58</span></td><td>2.61 元</td></tr>
+    </tbody>
+  </table>
+  <div class="insight-card">
+    <b>五条笔记的互动量在 1,193–1,411 之间、报价在 2,200–2,750 元之间，几乎无法区分；成交 UV 是 466、21、12、6、19，最高与最低差 78 倍</b> <span class="ev hard">硬数据</span>。这一张表足以否掉"互动量代表种草效果"这个前提。日粒度上同样成立：站外互动与站内搜索<b>访客</b>相关 r = 0.617，与搜索<b>买家数</b>只有 r = 0.127；回归口径下 8,082 个增量访客只对应约 133 个增量买家，边际转化率点估计 1.6%，远低于全月 7.60%（该点估计因 r 太低极不稳定，只应读作"增量访客的转化明显低于均值"）<span class="ev infer">逻辑推演</span>。
+  </div>
+  <div class="conclusion amber">
+    <b>还有一个反直觉的方向：互动越高的日子转化率越低、客单越高。</b>互动 TOP10 日搜索转化率 6.91%、BOTTOM10 日 8.11%，r(互动, 转化率) = −0.617；但客单反向，96.0 元 vs 71.2 元，r = +0.673 <span class="ev hard">硬数据</span>。站外带来的是"逛的人多、犹豫的人多，但真买的人买得更贵"——符合种草流量的典型特征，也说明它需要站内承接（客服、选品指引、活动价）而不是更多曝光。<b>时间上，品牌词浏览当天就起（lag0 r = 0.649 最高），但成交要等 2 天（lag2 r = 0.545 &gt; lag0 0.535）</b>，投放节奏与站内承接之间应留 48 小时。
+  </div>
+  <h4>预算分布：44.3% 的钱买了 6.4% 的成交</h4>
+  <table>
+    <thead><tr><th>ROI 分档</th><th>条数</th><th>预算</th><th>占预算</th><th>任务 GMV</th><th>占 GMV</th><th>档内 ROI</th><th>名单</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td>ROI ≥ 2</td><td>6</td><td>12,980 元</td><td>31.3%</td><td>78,271 元</td><td><b>79.8%</b></td><td><b>6.03</b></td><td>细思鼻孔、阿秋、大以宝、每日甜度+1、我爱斯嘉丽、快乐小咪</td></tr>
+      <tr><td>0.6 ≤ ROI &lt; 2</td><td>7</td><td>10,120 元</td><td>24.4%</td><td>13,511 元</td><td>13.8%</td><td>1.34</td><td>BB小饼干、一碗水、火火爱挖宝、幸福爆米花、年糕能能、鼯鼠小姐、一颗薯条</td></tr>
+      <tr><td>ROI &lt; 0.6</td><td>8</td><td><b>18,370 元</b></td><td><b>44.3%</b></td><td>6,326 元</td><td><b>6.4%</b></td><td><span class="badge hot">0.34</span></td><td>挖宝战士、金鲨鲨、是卷卷呀、早睡公主k、荔枝战神、金知知、无聊熊。、丙欣研</td></tr>
+      <tr class="total"><td>合计</td><td>21</td><td>41,470 元</td><td>100%</td><td>98,108 元</td><td>100%</td><td>2.37</td><td>0 条零成交</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion">
+    <b>头部依赖极高但不是坏事，坏事是尾部太肥。</b>Top1（细思鼻孔）单条贡献 41.8% 的任务 GMV，Top3 68.9%，Top5 79.2%；剔掉 Top1 后整体 ROI 从 2.37 掉到 1.47 <span class="ev hard">硬数据</span>。同时 7 月<b>零成交笔记为 0 条</b>（6 月有 7 条，占 11% 条数），说明选人的下限比 6 月好。真正该动的是中间那 8 条：ROI &lt; 0.6、吃掉 44.3% 预算、只出 6.4% GMV，且报价全部在 2,200–2,750 元的同一档——<b>这一档的钱既买不到头部达人的确定性，又付了远高于直发的溢价。</b>
+  </div>
+  <div class="trend-grid">
+    <div class="tcard red">
+      <h4>一个只能作旁证的异常：加购/进店 52.6%</h4>
+      全月加购/进店从 6 月 24.4% 跳到 7 月 52.6%，但增量集中在最差的几条上——年糕能能 99.2%、金知知 90.4%、丙欣研 87.3%、挖宝战士 87.2%，而表现最好的细思鼻孔只有 40.6%、阿秋 24.3% <span class="ev side">旁证</span>。看不到笔记正文，无法判断是任务门槛设计（要求加购才算完成）还是刷量，但"高加购 + 极低成交"这个组合在数据上高度可疑，建议由运营侧核实这几条的任务规则。
+    </div>
+    <div class="tcard green">
+      <h4>一个被数据否掉的怀疑</h4>
+      "挖宝"系账号看起来像低效矩阵号，实测不成立：挖宝战士 + 火火爱挖宝 + 一碗水（挖宝版）合计报价 5,280 元 → 任务 GMV 5,681 元，ROI 1.08 <span class="ev hard">硬数据</span>。只有挖宝战士单条为 0.58 偏弱，另两条分别 1.33 与 1.45。这类账号可以继续用，但应压到直发或低价档。
+    </div>
+    <div class="tcard amber">
+      <h4>直发这条路 7 月退化了</h4>
+      6 月发膜直发 9 条只花 2,684 元，进店成本 0.57 元、任务 ROI 21.24；7 月直发 6 条花 3,410 元，进店成本 2.17 元、ROI 1.76，成交 UV/进店只有 4.45% <span class="ev hard">硬数据</span>。6 月的高 ROI 来自"到货分享"——本质是老客承接与复购提醒，不是新客种草，所以 21.24 这个数不可作为种草标杆；但 7 月连 1.76 都要用 3,410 元换，说明这条低成本路径的执行质量也在下滑。
+    </div>
+    <div class="tcard blue">
+      <h4>成熟度校正</h4>
+      按 30 日归因窗回看：7 月进店 +25.8%、成交 UV +5.6%、任务 GMV +5.7%（→10.37w，ROI 2.50）；6 月进店 +27.5%、成交 UV +18.8%、任务 GMV +12.8%（→39.12w，ROI 3.06）<span class="ev hard">硬数据</span>。两月的 30 日增益都不足以改变"7 月 ROI 低于 6 月"的方向，因此本节结论不是成熟度差异造成的假象。
+    </div>
+  </div>
+  <h4>站内承接的一个零成本缺口：评论区</h4>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_sent"></canvas></div>
+    <div class="chart-container"><canvas id="ch_word"></canvas></div>
+  </div>
+  <div class="conclusion">
+    <b>26.2% 的评论是"我这种发质该选哪一款"，官方回复 0 条。</b>平台 7 月采集评论 149 条（采集起于 07-14，覆盖 17 篇笔记，约 4% 抽样），其中 39 条是明确的选品咨询、功效周期疑虑与"哪里买"，全部无人承接 <span class="ev side">旁证</span>。需求词分布也指向同一件事：油（22 次）、控油（7）、干（7）、细软塌、多久见效（5）、哪里买（3）。<b>开评论区值守 + 一份"发质自测 → 单品匹配"的模板化回复，是本月唯一不花预算就能拿到的转化增量。</b>
+  </div>
+  <div class="trend-grid">
+    <div class="tcard green">
+      <h4>可直接复用的正向证言</h4>
+      "好用"（16 次）、"确实掉得少了"、"蓬松"、"发膜也老好用"。正向证言集中在"掉发变少"与"发膜好用"两点，且多为用户自发对比后得出，可直接作为下阶段素材脚本的口播原句。
+    </div>
+    <div class="tcard red">
+      <h4>两条需要正面回应的实际异议</h4>
+      香精刺鼻（5 次提到味道）与油头控油不持久。另有"长发干涩需搭配护发素"的使用顾虑。这两条是产品或内容侧可以主动化解的，目前处于无人回应状态。
+    </div>
+    <div class="tcard amber">
+      <h4>合集测评的双刃剑</h4>
+      149 条评论集中在 17 篇合集型笔记，用户在评论区做的是横向比价与发质匹配，同框品牌是 Off&amp;Relax（5 次）、康如（3 次）、卡诗、诗裴丝。合集带量，但也带来"4 个同款！！！什么实力"的信任稀释。建议在合集里争取"唯一被复购"的位置而非并列。
+    </div>
+    <div class="tcard blue">
+      <h4>情感模型的误判必须打折</h4>
+      平台对中文疑问句与竞品吐槽存在误判（如"怎么能买到函得仕"被标为消极）。人工复核 22 条消极评论后，仅 6 条为针对函得仕的真实异议，故 14.7% 应理解为<b>上限</b>，实际品牌负评约 5–8% <span class="ev side">旁证</span>。评论点赞数接口恒返 0，故不做热评排序。
+    </div>
+  </div>
+</section>
+
+<section>
+  <h3>2.5 断点归因：内容与生意错配在产品线上</h3>
+  <p class="h2sub">口径：本节站外产品线用<b>平台品类标签</b>（覆盖率 6 月 72%、7 月 72%，两月可比），站内为 CIA 类目确收</p>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_hanMix"></canvas></div>
+    <div class="chart-container"><canvas id="ch_cat3"></canvas></div>
+  </div>
+  <table>
+    <thead><tr><th>品类标签</th><th>6 月笔记</th><th>6 月均互动</th><th>7 月笔记</th><th>7 月均互动</th><th>笔记增量</th><th>站内 7 月确收</th><th>占店铺确收</th><th>站内确收同比</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td>护发素 / 发膜</td><td>38</td><td><b>475</b></td><td>46</td><td><b>469</b></td><td><span class="badge suren">+8</span></td><td><b>81.61w</b></td><td><b>88.6%</b></td><td>+707%</td></tr>
+      <tr><td>洗发水</td><td>56</td><td>323</td><td>97</td><td>289</td><td><span class="badge hot">+41</span></td><td>8.52w</td><td>9.2%</td><td>+10.2%（买家 −7.7%）</td></tr>
+      <tr><td>头皮护理</td><td>2</td><td>452</td><td>7</td><td>357</td><td>+5</td><td>1.52w</td><td>1.7%</td><td>+53.6%</td></tr>
+      <tr class="total"><td>已归类合计</td><td>96</td><td>386</td><td>150</td><td>347</td><td>+54</td><td>91.65w</td><td>99.4%</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="insight-card">
+    <b>"单篇均互动原地不动"有一个纯机械的解释。</b>已打标签部分的加权均互动从 6 月 386 掉到 7 月 347（两月覆盖率同为 72%，可比）。这 39 点的下滑可拆成两部分：洗发水自身效率从 323 掉到 289，贡献约 −24 点（约六成）；内容结构向低效的洗发水偏移，贡献约 −15 点（约四成）<span class="ev infer">逻辑推演</span>。换句话说，<b>即使洗发水效率没退步，光是"把增量放在低效线上"这一个动作，也会把品牌均互动往下拖 15 点。</b>
+  </div>
+  <h4>把错配折成一个数字</h4>
+  <div class="full-chart"><canvas id="ch_mis"></canvas></div>
+  <table>
+    <thead><tr><th>产品线（内容母题口径）</th><th>站外笔记数（占比）</th><th>站外互动（占比）</th><th>单篇均互动</th><th>站内 7 月确收（占比）</th><th>每篇笔记对应站内确收</th><th>生意份额 ÷ 笔记份额</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td>发膜</td><td>51 篇（24.1%）</td><td>2.42w（40.1%）</td><td>475</td><td>81.61w（88.6%）</td><td><b>1.60w / 篇</b></td><td><b>3.68</b></td></tr>
+      <tr><td>洗发水系（防脱 90 + 控油蓬松 38）</td><td>128 篇（60.4%）</td><td>3.21w（53.2%）</td><td>304 / 126</td><td>8.52w（9.2%）</td><td>0.067w / 篇</td><td><span class="badge hot">0.15</span></td></tr>
+      <tr><td>防脱精华 → 头皮精油/精华</td><td>25 篇（11.8%）</td><td>0.39w（6.5%）</td><td>156</td><td>1.52w（1.7%）</td><td>0.061w / 篇</td><td>0.14</td></tr>
+      <tr><td>修护霜 / 胶原新品</td><td>8 篇（3.8%）</td><td>0.01w（0.2%）</td><td>14</td><td>站内无对应类目</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion">
+    <b>每篇笔记对应的站内类目确收，发膜 1.60w、洗发水系 0.067w，差 24 倍；换成每万互动口径是 33.7w 对 2.6w，差 12.7 倍</b> <span class="ev hard">硬数据</span>。而且这不是单月噪声，是连续三期的趋势：洗发水在 2025 年 7 月还占店内确收 40.9%（7.73w），一年后只剩 9.2%（8.52w），买家数甚至同比 −7.7%、环比 −28.1%；同期发膜从 10.12w 干到 81.61w（占比 53.5% → 88.6%）。<b>品牌的生意重心早已完成迁移，站外的内容重心没有跟上。</b>
+  </div>
+  <div class="conclusion amber">
+    <b>必须承认的一处证据缺口。</b>洗发水笔记有可能在为品牌带整体流量、最终成交在发膜，这种跨类目转化在 CIA 侧出不来（需人群包，走达摩盘）。但反证也在数据里——若该链路成立，洗发水类目自身至少应同步增长，实际是同比买家负增长、环比 −28.1%；同时品牌词层面，防脱洗护词每万曝光成交仅 1,096 元、7 个词全月只出 13 件。故本看板把"洗发水种草间接带动发膜"作为<b>未被证实且有反向证据的假设</b>处理 <span class="ev infer">逻辑推演</span>，中低置信。
+  </div>
+  <p class="mini">口径提示：本节第二张表为<b>内容母题口径</b>（按笔记标题自建，一篇笔记可同时提及多条产品线，故五条线笔记数合计 212 篇 &gt; 全月 207 篇、互动合计 6.04w &gt; 全月 4.72w，占比以 212 / 6.04w 为分母），只在需要与站内细分类目对齐时使用，与上方品类标签口径的发膜 46 篇 / 均 469 属两套归类方式，数值接近但不等同，不可互相替代 <span class="ev side">旁证</span>。品类标签口径下的分品类投放金额（洗发水 7.68w + 发膜 7.10w + 头皮 0.78w = 15.56w）与品牌口径 10.91w 不对账，因此品类内 CPE 只作旁证、不支撑结论，见附录 B。</p>
+</section>
+
+<section>
+  <h3>2.5.1 校准：「7 月主投洗发水」只在条数口径成立，按金额主投的是发膜</h3>
+  <p class="h2sub">品牌方反馈"7 月大部分笔记投在发膜上"，与上表的洗发水 97 篇 vs 发膜 46 篇冲突。本节先交代 97/46 这个数的来路与它能承受多少重量，再用两个独立口径重算，最后说明分歧从哪来。</p>
+
+  <div class="warning-banner">
+    <b>先说 97/46 这两个数是怎么来的。</b>它<b>只有一个来源</b>：乾坤仪「品牌详情 · 品类分析」聚合接口（<code>brand/category/info</code>），一次请求直接返回"洗发水 97 篇 / 27,995 互动 / 76,780 元、护发素·发膜 46 篇 / 21,576 互动 / 70,990 元、头皮护理 7 篇"。<b>它不是我逐篇归类得出的，也无法逐篇复核</b>——同一个平台的逐篇明细接口里，<code>categoryName</code> 与 <code>categoryNum</code> 两个字段对 207 篇笔记<b>全部为空</b>，笔记层唯一存在的分类字段是粗粒度的内容赛道标签（美容个护 170 / 健康养生 17 / 美妆 15…），无法拆出产品线 <span class="ev hard">硬数据</span>。<b>所以这是一个黑盒二次打标：可用于跨品牌同口径比较，但不能当作"品牌实际投放结构"的权威。原看板把它当权威用了，这是本次校准要修的第一件事。</b>
+  </div>
+
+  <h4>第一步：星任务实测给出一个不依赖任何归类的硬下界</h4>
+  <p class="mini">口径：星任务后台 21 条笔记的真实付款预算，与乾坤仪 207 篇逐篇明细按 note_id 关联，21 条<b>全部匹配成功</b>；产品线由笔记标题逐条人工核实。</p>
+  <div class="conclusion">
+    <b>21 条星任务笔记，21 条都是发膜，真实预算合计 41,470 元 <span class="ev hard">硬数据</span>。</b>但标题的写法极其分散：只有 <b>9 条</b>字面出现"发膜"二字（"所有漂染人！！！都去用函得仕发膜！""骨灰级烫染选手锐评下函得仕发膜"），另有 <b>3 条</b>用产品别名（"强推一个炸毛闭合剂""全世界最最最好用的水光发还原剂""比蛋白矫正还好用 10000 倍的玩意"），<b>8 条</b>只写效果不写品类（"半个月而已。。。干枯稻草逆袭绸缎发了""漂染过的头发一点都不炸毛，爽了""强推一个神级护发夯物"），还有 <b>1 条</b>（"我去！洗完头像富家千金"）完全看不出产品线；<b>没有一条是洗发水。</b>4.15w 占全月商业投放 10.91w 的 <b>38.0%</b>。<br>
+    这一条不需要任何归类方法，它是<b>下界</b>——非星任务的发膜笔记只会让这个数更高。<b>因此"7 月投放主要在发膜"这个说法，在金额口径下至少有 38 个百分点的硬底，品牌方的反馈是对的。</b>
+  </div>
+
+  <h4>第二步：把 207 篇逐篇重新归类一次，三个口径并列</h4>
+  <p class="mini">归类规则（可复核）：优先级 ① 星任务实证（21 条）→ ② 标题含产品名词（发膜/倒膜/护发素/免洗/闭合剂/还原剂 vs 洗发水/洗头/控油/蓬松/头皮/防脱/发量）→ ③ 标题含效果场景词（毛躁/炸毛/干枯/稻草/绸缎/漂染/烫染/受损/修护 vs 头发油/一天一洗/掉发/越洗越）。金额字段为乾坤仪 <code>businessPricePredict</code>（已用 21 条真实预算验证吻合度 98.0%）。<b>另设"全线/品牌综合"桶</b>装"锐评函得仕全线""内行人只说毒话—锐评三大爆款""品牌故事"这类不指向单一产品线的笔记——平台口径必须把它们强行二选一，这里不强分。</p>
+  <div class="full-chart"><canvas id="ch_lens"></canvas></div>
+  <table>
+    <thead><tr><th>产品线（逐篇归类口径）</th><th>笔记数</th><th>笔记占比</th><th>报价金额</th><th>金额占比</th><th>互动</th><th>互动占比</th><th>单篇均互动</th><th>均条报价</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td><b>发膜 / 护发线</b></td><td>37</td><td>17.9%</td><td><b>4.77w</b></td><td><b>35.0%</b></td><td>1.82w</td><td>38.6%</td><td><b>492</b></td><td><b>1,289 元</b></td></tr>
+      <tr><td>洗发 / 头皮 / 防脱线</td><td><b>100</b></td><td><b>48.3%</b></td><td>4.44w</td><td>32.7%</td><td>1.92w</td><td>40.6%</td><td>192</td><td>444 元</td></tr>
+      <tr><td>全线 / 品牌综合（不可强分）</td><td>19</td><td>9.2%</td><td>2.87w</td><td>21.1%</td><td>0.57w</td><td>12.2%</td><td>302</td><td>1,511 元</td></tr>
+      <tr><td>双线兼提</td><td>2</td><td>1.0%</td><td>0.18w</td><td>1.3%</td><td>0.10w</td><td>2.0%</td><td>480</td><td>900 元</td></tr>
+      <tr><td>标题无产品线索（多为 0 元自然笔记）</td><td>49</td><td>23.7%</td><td>1.35w</td><td>9.9%</td><td>0.31w</td><td>6.6%</td><td>64</td><td>274 元</td></tr>
+      <tr class="total"><td>合计</td><td>207</td><td>100%</td><td>13.61w</td><td>100%</td><td>4.72w</td><td>100%</td><td>228</td><td>657 元</td></tr>
+    </tbody>
+  </table>
+  <div class="insight-card">
+    <b>只看能明确定线的那部分，答案是发膜。</b>在 92 篇商业笔记里能明确定线的 71 篇中，发膜 22 篇拿走 <b>4.43w（55.4%）</b>、洗护线 49 篇拿 3.56w（44.6%）——<b>发膜用 31% 的条数拿走 55% 的钱</b> <span class="ev side">旁证</span>。机制就是单条价差：发膜均条报价 2,012 元，洗护线只有 726 元，<b>差 2.8 倍</b>。洗护那 100 篇里有大量 300 元乃至 0 元的打卡型笔记（"03 年女生每天的防脱养发打卡""打卡第 60 天"，互动多在 2–20 之间），条数上很显眼，钱上几乎不占分量。
+  </div>
+  <div class="conclusion amber">
+    <b>必须给区间而不是给点值。</b>"全线综合"19 篇（2.87w）加"无线索"49 篇（1.35w）合计占报价 <b>31.0%</b>，这两桶怎么分就决定谁大，所以任何单一配比数字都含归类者的主观选择。在商业口径 92 篇上做边界测算：待分配的 21 篇 / 2.93w <b>全归洗护</b>时，发膜金额占 40.6%、洗护 59.4%；<b>按已定线金额比例分摊</b>时发膜 55.4%、洗护 44.6%；<b>全归发膜</b>时发膜 67.4% <span class="ev infer">逻辑推演</span>。<b>结论的稳健程度分两档："发膜金额份额不低于四成"在所有情形下都成立（硬底 38.0% 来自星任务）；"发膜金额超过洗护"只在中值与上界成立，不是无条件事实。</b>
+  </div>
+
+  <h4>第三步：分歧从哪来——四条可验证的机制</h4>
+  <div class="trend-grid">
+    <div class="tcard red">
+      <h4>① 高价发膜笔记不说产品名，只说效果</h4>
+      21 条已知发膜笔记里只有 9 条标题字面含"发膜"，3 条用产品别名（"闭合剂""水光发还原剂""比蛋白矫正还好用"），8 条要靠"炸毛/稻草/绸缎/漂染/夯物"这类效果词才能识别，还有 1 条（"我去！洗完头像富家千金"）纯标题无法判定、且含"洗完头"三字，任何按词归类的方法都会把它<b>误判到洗发水侧</b> <span class="ev hard">硬数据</span>。纯标题口径对已知发膜笔记的召回率 20/21（95%），但只有 43% 靠产品名词直接命中、其余要靠别名与效果词才捞得回来——<b>若平台的打标器偏重产品名词，发膜就会被系统性低估。</b>
+    </div>
+    <div class="tcard amber">
+      <h4>② 28% 的笔记根本没被打标</h4>
+      平台只归类了 150 / 207 篇，漏掉 57 篇。漏掉的部分以 0 元自然笔记与"全线锐评"为主，<b>这 57 篇的产品线分布无从得知</b>，而它们占全月报价的相当比例。覆盖率 72% 保证了跨月可比（6 月也是 72%），但不保证结构无偏 <span class="ev side">旁证</span>。
+    </div>
+    <div class="tcard blue">
+      <h4>③ 19 篇"全线笔记"被强行二选一</h4>
+      "锐评函得仕全线""三大爆款""3 个护发仙品拯救烫染沙发"（单条报价 9,800 元，全月最高）这类笔记同时覆盖多条线，报价合计 2.87w（占 21.1%）。<b>平台口径必须给它们指定唯一品类</b>，而这类标题里"洗护"字样出现频率远高于"发膜"，会系统性倒向洗发水侧 <span class="ev side">旁证</span>。
+    </div>
+    <div class="tcard green">
+      <h4>④ 条数与金额本来就该给出不同答案</h4>
+      这不是数据错误，是<b>两个问题</b>。"投了多少条"与"花了多少钱"在单条价差 2.8 倍的结构下必然背离。品牌方按预算感知投放，看板此前按条数陈述，双方说的都是事实。<b>正确做法是两个数字都给，并说清各自回答什么。</b>
+    </div>
+  </div>
+
+  <div class="conclusion green">
+    <b>校准后的结论，以及哪些原有判断因此需要改、哪些不变。</b><br>
+    <b>需要改的：</b>"内容重心在洗发水"这句话必须限定为"<b>笔记条数</b>重心在洗发水"；"钱在发膜"这句话原本指站内确收，容易被读成投放预算，已在结论二中拆成站内确收 / 站外预算 / 站外条数三句分述。<br>
+    <b>不变的：</b>2.5 节那组"加权均互动 386 → 347、其中结构漂移贡献约四成"的分解<b>本来就是条数口径的运算</b>——均互动的定义是互动 ÷ 篇数，驱动它的只能是篇数配比，与金额无关，故该结论不受影响。同理 4.2 的配比建议、4.4 的"发膜条数提到 70"也仍然成立，只是理由要改述为"用发膜条数置换洗护线的低价铺量"，而<b>不是</b>"把预算从洗发水搬到发膜"——预算本来就在发膜，搬的是条数。<br>
+    <b>由此产生的一条新动作：</b>洗护线那 100 篇的问题不是"投了钱没效果"，而是"几乎没花钱却占满了条数、把品牌均互动和话题份额都稀释了"（均互动 192，是发膜 492 的 39%）。所以 8 月该做的不是给洗护线加预算，而是<b>直接减掉低价打卡型铺量</b>，把腾出来的条数额度给发膜——这个动作几乎不需要新增预算。
+  </div>
+  <p class="mini">本节两处限制必须一并知道：①<b>6 月的逐篇明细未导出</b>，所以 6 → 7 月"洗发水 56 → 97 篇"这个配比漂移只有平台口径一个来源，无法用同样方法复核，2.5 节基于它的分解，依据等级应读作<b>单源旁证 + 逻辑推演</b>而非硬数据；②逐篇归类口径的词表由本报告自建，19 + 49 篇归属未定，故本节只给区间不给点值，且<b>与平台品类标签口径的绝对值不可互换代入</b>，只可比结构方向。两个口径在方向上是一致的：条数洗护多（平台 1:2.11、自建 1:2.70），金额发膜不弱（平台 发膜 7.10w vs 洗发 7.68w、自建 发膜 4.43w vs 洗护 3.56w）<span class="ev side">旁证</span>。</p>
+</section>
+
+<section>
+  <h3>2.6 两个 ROI 数字为什么不矛盾</h3>
+  <p class="h2sub">四种算法，三种口径，全部为逻辑推演级证据，只作量级判断不作结算依据</p>
+  <table>
+    <thead><tr><th>算法</th><th>推导链</th><th>结果</th><th>回答的问题</th></tr></thead>
+    <tbody>
+      <tr><td>① 回归归因（保守）</td><td>斜率 0.171 × 全月互动 4.72w = 8,080 归因 UV → ×7.47% 转化 = 604 买家 → ×67.6 元确收客单</td><td>约 4.08w 确收<br><b>直接 ROI ≈ 0.37</b></td><td>全部 207 篇内容对<b>全店搜索</b>的边际贡献</td></tr>
+      <tr class="top2"><td>② 品牌词单链条（口径最干净，不假设转化率）</td><td>品牌词簇 7 月词归因成交 24.09w → 对日互动回归得截距 6,218 元/日，即"零内容日"底盘 19.28w → 站外驱动增量 4.82w 支付 → ×86.8% 确收/支付比</td><td>约 4.18w 确收<br><b>直接 ROI ≈ 0.38</b></td><td>同上，但绕开转化率假设</td></tr>
+      <tr><td>③ 高低互动日差值（乐观）</td><td>互动 TOP10 日搜索 UV 均值 2,297 vs BOTTOM10 日 1,780，差 517 UV/日 → ×31 天 = 16,027 UV → ×7.47% = 1,197 买家 → ×67.6 元</td><td>约 8.09w 确收<br>直接 ROI ≈ 0.74</td><td>同上，上限估计</td></tr>
+      <tr class="top1"><td>④ 星任务实测（唯一非推演）</td><td>21 条笔记真实预算 4.15w → 任务商品站内成交 9.81w（30 日窗 10.37w）</td><td><b>任务 ROI 2.37</b><span class="ev hard">硬数据</span></td><td>21 条<b>挂了任务商品的发膜笔记</b>对该商品的直接引导</td></tr>
+    </tbody>
+  </table>
+  <div class="insight-card">
+    <b>0.38 与 2.37 不冲突，因为分母与分子都不是同一件事。</b>算法 ①②③ 的分母是全月全部投放 10.91w（含 115 篇自然笔记与 90 篇洗发水笔记），分子只认"站外内容额外带来的全店搜索成交"；算法 ④ 的分母只有 4.15w（21 条发膜笔记），分子只认这些笔记引导的任务商品成交，天然更高。<br>
+    两者放在一起反而给出了本月最有用的一条推论：<b>把预算集中到发膜、集中到能挂任务商品的报备笔记上，单条链路的回报可以到 2.37；把预算摊到全月全品类，整体回报只有 0.38。</b>这两个数字之间的差，就是 8 月可以争取的空间。
+  </div>
+  <div class="conclusion">
+    <b>①②两条互相独立的路算出了几乎同一个数</b>——① 走"访客 → 转化率 → 客单"三步假设得 0.37，② 直接用搜索词自带的成交额、一步都不假设转化率得 0.38。两个口径收敛，说明"7 月全量站外投放在单月现金流口径上回报在 0.4 以下"这个结论是稳的，不是某一种算法的产物 <span class="ev infer">逻辑推演</span>。<br>
+    <b>但不回本不必然是坏事</b>：月内复购率 17.9%、发膜件单价 56.2 元，新客占星任务成交 GMV 65.6%，人群一旦进来是有二次价值的。它真正的含义是：<b>把回报拉到 1 以上不能靠加预算，只能靠换类目与换考核指标。</b>
+  </div>
+  <p class="mini">共同的方法缺陷：回归不等于因果，且未剥离站内广告、百亿补贴、竞品投放等并行变量；算法 ② 的 4.82w 为支付口径增量，×86.8% 换算成确收后才与 ① 的 4.08w 可比。算法 ④ 的口径边界见 2.3 末段。手淘店铺 36.71w 与搜索同量级、同为品牌意图流量，若按同比例归因会把保守口径 0.37 大致翻倍到 0.7–0.9，但手淘店铺含大量老客回访与站内广告承接，不可全部归因站外，故只作区间上限提示，不列入正式算法 <span class="ev infer">逻辑推演</span>。</p>
+</section>
+
+<div class="parthead">
+  <div class="pn">PART 3　竞争位置</div>
+  <h2>同量级里它排最后，发膜赛道里它在中游</h2>
+  <div class="pd">前两部分讲的是函得仕自己的链路。这一部分把它放回竞争集里回答两个问题：它的"效率低"是行业普遍现象还是自身问题；以及在它真正赚钱的发膜赛道上，位置是否也一样靠后。结论是两者答案不同——这正是 8 月的操作空间所在。</div>
+</div>
+
+<section>
+  <h3>3.1 竞争集份额：两个口径，两种叙事</h3>
+  <p class="h2sub">自建洗发护发竞争集 13 品牌，6 月与 7 月均按自然月同口径逐月重取。13 家全集含潘婷、卡诗两个量级远高的品牌；10 家同量级口径为剔除潘婷、卡诗、阿道夫后的可比层。两个口径必须并列看，只看任一个都会得到片面结论。</p>
+  <div class="full-chart"><canvas id="ch_sov"></canvas></div>
+  <table>
+    <thead><tr><th>品牌</th><th>笔记数</th><th>互动量</th><th>爆文数</th><th>预估投放（元）</th><th>单篇均互动</th><th>CPE（元）</th><th>互动份额</th><th>笔记份额</th><th>态势</th></tr></thead>
+    <tbody id="sovBody"></tbody>
+  </table>
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="value">1.37%</div>
+      <div class="label">函得仕互动份额（13 家全集）</div>
+      <div class="change up">6 月 0.94% → +0.43pt</div>
+    </div>
+    <div class="stat">
+      <div class="value">2.69%</div>
+      <div class="label">函得仕笔记份额（13 家全集）</div>
+      <div class="change up">6 月 1.84% → +0.85pt</div>
+    </div>
+    <div class="stat blue">
+      <div class="value">2.47%</div>
+      <div class="label">函得仕互动份额（10 家同量级）</div>
+      <div class="change neutral">6 月 2.38% → 几乎未动</div>
+    </div>
+    <div class="stat blue">
+      <div class="value">5.24%</div>
+      <div class="label">函得仕笔记份额（10 家同量级）</div>
+      <div class="change up">6 月 3.37% → +1.87pt</div>
+    </div>
+    <div class="stat">
+      <div class="value">12 / 13</div>
+      <div class="label">单篇均互动排名（13 家）</div>
+      <div class="change down">仅高于卡诗（152）</div>
+    </div>
+    <div class="stat">
+      <div class="value">10 / 10</div>
+      <div class="label">单篇均互动排名（10 家同量级）</div>
+      <div class="change down">同量级层内垫底</div>
+    </div>
+  </div>
+  <div class="conclusion">
+    <b>两个口径讲的是同一件事：笔记份额涨得比互动份额快得多。</b>13 家口径下笔记份额 +0.85pt 而互动份额只 +0.43pt；10 家同量级口径下笔记份额 +1.87pt（涨幅 55%）而互动份额只 +0.09pt（几乎不动）<span class="ev hard">硬数据</span>。<b>7 月它在竞争集里买到的是"存在感"，不是"注意力"。</b>单篇均互动 228 在 13 家里排第 12、在 10 家同量级里排第 10——唯一比它低的卡诗是靠 2,921 篇长尾摊薄的高端品牌（CPE 0.02，预估投放仅 0.75w，明显失真，不构成参照）。
+  </div>
+  <p class="mini">CPE（单次互动成本）= 预估投放 ÷ 互动量，此处"预估投放"为平台商业笔记报价合计（商业口径），13 家统一，因此跨品牌可比。阿道夫两月均未返回预估投放数值，标"不可得"（不是 0），其 CPE 与份额中的投放列不参与排序。卡诗 2,921 篇笔记仅返回 0.75w 投放，与其体量明显不符，该品牌 CPE 视为失真值。潘婷互动量此处取平台聚合 1,028,631（均 1,486）；3.3 节使用逐篇明细聚合 1,028,904（均 1,487），两者差 0.03%，属聚合口径差异，不影响任何结论 <span class="ev hard">硬数据</span>。<b>本节所有"预估阅读"列已整体移除</b>，原因见附录 A。</p>
+</section>
+
+<section>
+  <h3>3.2 发膜赛道：换到真正的比武场，它从垫底变中游</h3>
+  <p class="h2sub">口径：平台"护发素/发膜"品类标签内，2026-07 自然月，13 家中当月有发膜内容的 11 家。这是函得仕站内 88.6% 确收所在的类目，也是唯一应该用来评价它的赛道。</p>
+  <div class="full-chart"><canvas id="ch_mask"></canvas></div>
+  <table>
+    <thead><tr><th>品牌</th><th>发膜笔记</th><th>发膜互动</th><th>发膜均互动</th><th>发膜投放（元）</th><th>发膜 CPE</th><th>发膜互动份额</th><th>占该品牌互动</th><th>定位</th></tr></thead>
+    <tbody id="maskBody"></tbody>
+  </table>
+  <div class="insight-card">
+    <b>同一个品牌，两套排名：全品类均互动 228 排 13 家第 12，发膜内均互动 469 排 11 家第 6。</b><span class="ev hard">硬数据</span><br>
+    差距来自两件事：一是发膜内容本身效率高（函得仕发膜均互动 469，是自己洗发水 289 的 1.62 倍）；二是它 7 月只有 46 篇（22%）在发膜，另外 97 篇（47%）在洗发水，把品牌均值拉了下来。<b>"函得仕站外效率低"这个判断，在全品类口径成立，在发膜口径不成立。低效不是能力问题，是配比问题。</b>
+  </div>
+  <div class="conclusion green">
+    <b>发膜赛道上还有一个更值得注意的位置：函得仕的发膜 CPE 3.29 元，比卡诗 11.55 元低 71%，比 Off&amp;Relax 3.79 元低 13%，只比潘婷 2.10 元高 57%。</b>而它的发膜均互动 469 已经追到 Off&amp;Relax（708）的 66%、芬浓（733）的 64%<span class="ev hard">硬数据</span>。在这条赛道上它不是追赶者，是同一档位里的价格优势方——8 月把篇数从 46 提到 70 以上，是本报告最没有争议的一条动作。
+  </div>
+  <p class="mini">"发膜互动份额"分母为上表 11 家发膜互动合计 83.8w；"占该品牌互动"= 该品牌发膜互动 ÷ 其全品牌互动，反映该品牌把多少注意力押在发膜上。馥绿德雅 7 月品类标签几乎全部缺失、且少量被平台误标为"假发片"，其发膜数据标记为<b>不可得（不是 0）</b>，未入本表；chillmore 当月无发膜内容。分品类投放金额与品牌口径投放不对账（见附录 B），因此本表 CPE 列仅作同赛道内相对比较 <span class="ev side">旁证</span>。</p>
+</section>
+
+<section>
+  <h3>3.3 潘婷做的不是"减量提效"，是集中度游戏——它不可复制</h3>
+  <p class="h2sub">潘婷是发膜赛道的第一名，也是最容易被误读的标杆。表面数字看是"砍量提效"的教科书，拆到笔记级后不成立。这一节把它拆开，目的是避免 8 月按错误的样本去调打法。</p>
+  <div class="chart-container" style="height:340px"><canvas id="ch_pantConc"></canvas></div>
+  <table>
+    <thead><tr><th>指标</th><th>潘婷 6 月</th><th>潘婷 7 月</th><th>变化</th><th>函得仕 7 月</th></tr></thead>
+    <tbody>
+      <tr><td>笔记数</td><td>1,121</td><td>692</td><td class="down">−38.3%</td><td>207</td></tr>
+      <tr><td>互动总量</td><td>130.10w</td><td>102.89w</td><td>−20.9%</td><td>4.72w</td></tr>
+      <tr class="top1"><td><b>全量单篇均互动</b></td><td>1,161</td><td><b>1,487</b></td><td class="up"><b>+28.1%</b></td><td>228</td></tr>
+      <tr><td>Top8 笔记互动占比</td><td>41.6%</td><td><b>58.3%</b></td><td>+16.7pt</td><td>22.2%</td></tr>
+      <tr><td>Top20 笔记互动占比</td><td>61.7%</td><td>73.2%</td><td>+11.5pt</td><td>48.2%</td></tr>
+      <tr class="top1"><td><b>剔除 Top8 后均互动</b></td><td>683</td><td><b>628</b></td><td class="down"><b>−8.1%</b></td><td>185</td></tr>
+      <tr><td>剔除 Top20 后均互动</td><td>453</td><td>410</td><td>−9.5%</td><td>131</td></tr>
+      <tr><td>商业笔记数 / 商业投放</td><td>204 篇 / 423.00w</td><td>181 篇 / 195.35w</td><td>投放 −53.8%</td><td>92 篇 / 10.91w</td></tr>
+      <tr class="top2"><td><b>商业笔记均条报价</b></td><td>20,736 元</td><td><b>10,793 元</b></td><td>−47.9%</td><td><b>1,186 元</b></td></tr>
+      <tr><td>CPE（商业口径）</td><td>3.25</td><td>1.90</td><td>−41.5%</td><td>2.31</td></tr>
+      <tr><td>CPE（全量口径）</td><td>3.58</td><td>2.11</td><td>−41.1%</td><td>2.88</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion">
+    <b>关键一行是"剔除 Top8 后均互动"：683 → 628，是<u>下降</u>的。</b><span class="ev hard">硬数据</span><br>
+    也就是说，潘婷 7 月品牌均互动从 1,161 涨到 1,487（+28%），<b>全部由 8 条笔记贡献</b>——这 8 条把互动集中度从 41.6% 拉到 58.3%，而剩下 684 篇笔记的平均表现实际是退步的。它 7 月做的事情不是"用更少的笔记做出更好的内容"，而是<b>把预算从长尾抽出来，压到极少数几条大制作上</b>。
+  </div>
+  <div class="trend-grid">
+    <div class="tcard purple">
+      <h4>为什么不可复制：单价差 9.1 倍</h4>
+      潘婷商业笔记均条报价 <b>10,793 元</b>，函得仕 <b>1,186 元</b>，差 9.1 倍 <span class="ev hard">硬数据</span>。潘婷 Top8 笔记为剧情、情感、vlog 类品牌短片，单条平台报价区间 2 万–25 万元。<b>用 1,186 元的单条预算去追一条 25 万元的品牌片，不是效率问题，是量级问题。</b>
+    </div>
+    <div class="tcard amber">
+      <h4>CPE 便宜的是潘婷，不是持平</h4>
+      同口径比较：商业口径 CPE 潘婷 1.90 vs 函得仕 2.31（潘婷便宜 18%）；全量口径 2.11 vs 2.88（潘婷便宜 27%）<span class="ev hard">硬数据</span>。<b>两个口径都不能说"持平"。</b>混用口径（潘婷全量 2.11 对函得仕商业 2.31）会得出错误的"持平甚至更贵"的结论，本看板已统一为同口径对比。
+    </div>
+    <div class="tcard blue">
+      <h4>两家 CPE 同步降 41% 值得警惕</h4>
+      潘婷 3.25→1.90（−41.5%）、函得仕 3.92→2.31（−41.1%），两个体量差 18 倍的品牌降幅几乎一致 <span class="ev side">旁证</span>。这更可能是<b>乾坤仪报价预估模型在 7 月发生了口径调整</b>，而非两家同时谈下同幅度折扣。故"单位成本降 41%"应作为方向性判断使用，不作为议价成果结算。
+    </div>
+    <div class="tcard red">
+      <h4>它还推翻了"洗发水是低效品类"</h4>
+      潘婷 7 月洗发水 <b>189 篇 / 43.12w 互动 / 均 2,281 / CPE 1.16</b>，比它自己的发膜均互动 1,633 还高（6 月洗发水为 303 篇 / 均 479 / CPE 2.76）<span class="ev hard">硬数据</span>。<b>洗发水内容本身不是低效品类。</b>函得仕洗发水均 289 的问题在执行——素材角度与达人层级，不在赛道选择。这一条会直接影响 PART 4 的配比建议：<b>调配比是因为发膜的站内承接更好，不是因为洗发水做不出内容。</b>
+    </div>
+  </div>
+  <div class="conclusion amber">
+    <b>正确的读法。</b>潘婷 7 月的动作应还原为：砍掉长尾铺量（笔记 −38%、投放 −54%），把资源集中到少数高单价品牌片，同时在洗发水线上跑出了一批高效素材。<b>可借鉴的只有第三点</b>——它证明了洗发水内容有做出高互动的方法；前两点依赖它的预算量级与品牌资产，函得仕在 10.91w/月的量级上无法照搬 <span class="ev infer">逻辑推演</span>。
+  </div>
+  <p class="mini">集中度指标由逐篇明细计算：潘婷 6 月 1,121 篇、7 月 692 篇，函得仕 7 月 207 篇，均为乾坤仪笔记级导出后本地聚合。"均条报价"= 商业笔记预估投放合计 ÷ 商业笔记数。潘婷全量口径投放为商业笔记（181 篇 / 195.35w）+ 非商业带报价笔记（136 篇 / 21.97w）= 217.32w；6 月为 204 篇 / 423.00w + 466.10w 全量。函得仕对应为商业 92 篇 / 10.91w、全量 129 篇 / 13.61w，口径定义见"读前必读"第②条。</p>
+</section>
+
+<section>
+  <h3>3.4 三个真正可复制的效率样本</h3>
+  <p class="h2sub">筛选条件：投放量级与函得仕同档（25w 以内）、单篇均互动显著高于函得仕、且打法可在 10w/月预算内复现。潘婷、卡诗因量级与失真被排除在外。</p>
+  <div class="trend-grid">
+    <div class="tcard green">
+      <h4>吕 Ryo：124 篇打出均 725，爆文率 29.8%</h4>
+      124 篇 / 8.99w 互动 / 均 <b>725</b>（13 家第 2）/ 爆文 37 篇 / 投放 25.78w / CPE 2.87 <span class="ev hard">硬数据</span>。特征是<b>极低铺量 + 高爆文命中率</b>：篇数只有函得仕的 60%，互动是它的 1.9 倍。发膜线 9 篇做出 9,714 互动（均 1,079，11 家第 1），CPE 2.80。<br><b>可迁移点：</b>把"每月发多少篇"的目标改成"每月要出几篇爆文"。
+    </div>
+    <div class="tcard green">
+      <h4>芬浓 FINO：59 篇，71.4% 的品牌互动来自发膜</h4>
+      59 篇 / 3.28w 互动 / 均 <b>556</b> / CPE 4.62；其中发膜 32 篇贡献 23,448 互动，占该品牌全部互动的 <b>71.4%</b>（11 家最高），发膜均互动 733、发膜 CPE 4.14 <span class="ev hard">硬数据</span>。<br><b>可迁移点：</b>它是"单品类聚焦"的最纯样本——把绝大多数内容押在一条产品线上，CPE 偏高但结构极清晰。函得仕当前发膜只占品牌互动 45.7%，还有一半空间。
+    </div>
+    <div class="tcard blue">
+      <h4>Off&amp;Relax：直接对标对象，544 篇 / 均 387</h4>
+      544 篇 / 21.03w 互动 / 均 387 / CPE 3.51；发膜 40 篇 / 28,319 互动 / 均 <b>708</b> / CPE 3.79 <span class="ev hard">硬数据</span>。它是竞争集里与函得仕定位最接近的品牌（日系头皮护理 + 发膜），量级高一档但打法同构。<br><b>可迁移点：</b>它的发膜篇数比函得仕还少 6 篇（40 vs 46），互动却高 31%（2.83w vs 2.16w）、单篇均互动高 51%（708 vs 469）。<b>篇数相当而效率差 51%，是最干净的改进空间——差的是内容质量与达人选择，不是投放量。</b>
+    </div>
+  </div>
+  <div class="conclusion green">
+    <b>三个样本指向同一个动作方向：减篇数、提单篇、聚焦发膜。</b>吕 Ryo 用 124 篇做到 8.99w，函得仕用 207 篇做到 4.72w——如果 8 月把 207 篇压到 150 篇、把省下的预算集中到发膜与腰部达人，仅按 Off&amp;Relax 的发膜效率（均 708）折算，发膜线互动就能从 2.16w 提到 3.2w 以上 <span class="ev infer">逻辑推演</span>。具体配比方案见 PART 4。
+  </div>
+</section>
+
+<section>
+  <h3>3.5 品类趋势：两个口径给出方向完全相反的叙事</h3>
+  <p class="h2sub">13 家全集与 10 家同量级两个口径，6 月 vs 7 月同名单对照。这一节解释为什么"洗护品类在减量提质"这句话只在同量级层成立。</p>
+  <div class="two">
+    <div class="chart-container"><canvas id="ch_catMoM"></canvas></div>
+    <div class="chart-container"><canvas id="ch_catAvg"></canvas></div>
+  </div>
+  <table>
+    <thead><tr><th>口径</th><th>6 月笔记</th><th>7 月笔记</th><th>6 月互动</th><th>7 月互动</th><th>6 月均互动</th><th>7 月均互动</th><th>叙事</th></tr></thead>
+    <tbody>
+      <tr><td>13 家全集</td><td>7,281</td><td>7,697<span class="badge info">+5.7%</span></td><td>325.7w</td><td>345.2w<span class="badge info">+6.0%</span></td><td>447</td><td>448</td><td>整体走平：量微增、效率不变</td></tr>
+      <tr class="top1"><td><b>10 家同量级</b></td><td>3,982</td><td>3,947<span class="badge good">−0.9%</span></td><td>129.1w</td><td><b>191.0w</b><span class="badge hot">+47.9%</span></td><td>324</td><td><b>484</b><span class="badge hot">+49%</span></td><td><b>减量提质：篇数不动、效率跳升</b></td></tr>
+      <tr class="me"><td>函得仕</td><td>134</td><td>207<span class="badge warn">+54.5%</span></td><td>3.07w</td><td>4.72w<span class="badge warn">+54%</span></td><td>229</td><td>228</td><td>加量不提效</td></tr>
+    </tbody>
+  </table>
+  <div class="insight-card">
+    <b>差异全部来自潘婷与卡诗两家。</b>13 家口径里，潘婷砍量 38%、砍投放 54%（互动 −21%），卡诗以 2,921 篇长尾把均值压到 152，两家合计占 13 家笔记数的 47%、互动的 43%，把整体均互动死死按在 447→448 <span class="ev hard">硬数据</span>。剔掉这三家后的同量级层，7 月篇数几乎没动（−0.9%）而互动涨了 47.9%，均互动从 324 跳到 484。<br>
+    <b>所以"品类在减量提质"是一句只在同量级层成立的话，而这一层恰恰是函得仕的真实竞争环境。</b>
+  </div>
+  <div class="conclusion">
+    <b>放在这个背景下，函得仕 7 月的位置就很清楚了：同量级层集体在"篇数不动、效率 +49%"，它是"篇数 +54%、效率 +0%"。</b>它是 10 家同量级里唯一一个"加量且不提效"的品牌<span class="ev hard">硬数据</span>——诗裴丝 +296%、吕 Ryo +261%、馥绿德雅 +250% 的互动增长背后是均互动同步抬升（176→528、436→725、306→536），函得仕是 229→228。<br>
+    这也是 PART 4 把考核指标从"笔记数/互动量"换成"进店成本 + 成交UV/进店"的直接原因：<b>在一个效率集体抬升 49% 的品类里，用总量指标考核会让"原地不动"看起来像"增长 54%"。</b>
+  </div>
+  <div class="warning-banner">
+    <b>8–9 月的结构性风险：双杀窗口。</b>诗裴丝 7 月互动翻近 4 倍（13.75w→54.45w，笔记 1,031 篇）、馥绿德雅翻 3.5 倍（14.25w→49.83w，爆文 132 篇为 13 家最高），两家都在大幅放量抢腰部达人；同时潘婷腾退了 429 篇的量与 227w 的预算。<b>短期看腰部达人档期会因潘婷退出而宽松，这是一个价格窗口；但诗裴丝与馥绿德雅的放量会很快把窗口填掉。</b>如果 8 月不动作，函得仕在同量级层的份额将被这两家的增速稀释 <span class="ev infer">逻辑推演</span>。
+  </div>
+  <p class="mini">10 家同量级口径 = 13 家剔除潘婷、卡诗、阿道夫（前两家量级差一档，阿道夫投放不可得）。10 家 7 月预估投放合计 447.8w。左图为 13 家互动量环比，丰添 +2,058%（2,644→57,065，基数极小）已从图中略去以免压平其余柱体，但仍计入 13 家合计。右图前两项为口径均值而非品牌。函得仕 6 月为 134 篇 / 30,671 互动 / 均 229，与 7 月同为竞争集品牌口径同源取数（3.1 节表格仅展示 7 月截面）。</p>
+</section>
+
+<div class="parthead">
+  <div class="pn">PART 4　8–9 月怎么做</div>
+  <h2>先换指标，再换配比，最后才谈加预算</h2>
+  <div class="pd">前三部分的结论收敛成一句话：预算规模不是问题，考核指标和资源配比是问题。这一部分按"改什么最容易见效"排序给出四组动作，每条都标注了它对应前文的哪个证据、以及 8 月怎么验证。所有目标值均为基于 7 月实测值的推演，不是承诺。</div>
+</div>
+
+<section>
+  <h3>4.1 第一件事：把考核指标从"总量"换成"单位效率 + 转化率"</h3>
+  <p class="h2sub">这是本报告优先级最高、成本最低的一条。3.5 节已经证明：在一个同量级层效率集体抬升 49% 的品类里，用"笔记数 / 互动量"考核，会让"原地不动"看起来像"增长 54%"。</p>
+  <table>
+    <thead><tr><th>当前在用的指标</th><th>7 月表现</th><th>为什么该退役</th><th>建议替换为</th><th>7 月基线</th><th>8 月目标</th></tr></thead>
+    <tbody>
+      <tr><td>笔记数</td><td>207 篇（+54.5%）</td><td>同量级层篇数 −0.9% 而效率 +49%，加量本身不产生任何优势</td><td class="top1"><b>发膜篇数占比</b></td><td><b>30.7%</b>（46/150 已归类）</td><td><b>≥ 48%</b></td></tr>
+      <tr><td>互动量</td><td>4.72w（+54%）</td><td>与成交脱钩：同为 1,223 互动的两条笔记，成交 UV 差 78 倍（466 vs 6）</td><td class="top1"><b>进店成本（元/进店 UV）</b></td><td><b>3.78 元</b>（6 月 3.47）</td><td><b>≤ 3.00 元</b></td></tr>
+      <tr><td>CPE（单次互动成本）</td><td>2.31 元（−41%）</td><td>7 月 CPE 从 3.91 降到 2.62（星任务口径），同期进店成本却从 3.47 升到 3.78——<b>两者方向相反，CPE 变好不代表种草变好</b></td><td class="top1"><b>成交 UV / 进店 UV</b></td><td><b>11.20%</b>（6 月 12.95%）</td><td><b>≥ 13.0%</b></td></tr>
+      <tr><td>预估阅读 / 互动率</td><td>—</td><td>该字段为平台派生值（≈ 互动 × 35），高估真实阅读 5.71 倍，不可用于任何计算</td><td class="top1"><b>品牌词簇搜索 ipvuv</b></td><td><b>日均 2,010</b></td><td><b>日均 ≥ 2,300</b></td></tr>
+      <tr><td>（无）</td><td>—</td><td>7 月仅 10.1% 的笔记挂了任务商品，90% 的内容没有笔记级站内数据，无法归因</td><td class="top1"><b>笔记挂车率</b></td><td><b>10.1%</b>（21/207）</td><td><b>≥ 25%</b></td></tr>
+    </tbody>
+  </table>
+  <div class="insight-card">
+    <b>为什么"CPE 降 41%"这件好事必须从 KPI 里拿掉。</b>星任务同口径下，7 月 CPE 从 3.91 元降到 2.62 元（−33%），进店成本反而从 3.47 元升到 3.78 元（+8.9%），成交 UV/进店从 12.95% 降到 11.20%<span class="ev hard">硬数据</span>。<b>三个指标里唯一变好的那个，恰好是唯一与生意无关的那个。</b>更何况 3.3 节显示潘婷与函得仕 CPE 同步下降约 41%，这个降幅本身可能来自平台报价模型的口径调整，不完全是议价成果。
+  </div>
+  <div class="conclusion blue">
+    <b>四个新指标的共同点：都是"分母在站内"的比率。</b>进店成本的分母是站内进店 UV，成交 UV/进店的分母是站内进店 UV，品牌词 ipvuv 直接来自 CIA，挂车率决定了这些数据能覆盖多少内容。换指标不是换说法——<b>它会强制投放决策必须先回答"这条笔记的人进店后做了什么"，而不是"这条笔记有多少赞"。</b>
+  </div>
+</section>
+
+<section>
+  <h3>4.2 第二件事：把发膜与洗发水的<u>条数</u>配比从 1:2.1 调到 1:1</h3>
+  <p class="h2sub">先明确调的是什么：<b>调条数，不调预算</b>。2.5.1 已经校准过——预算本来就有过半在发膜（星任务 21 条真实付款 4.15w 全是发膜），失衡的是条数。所以这一节的动作是"用发膜条数置换洗护线的低价铺量"，几乎不需要新增预算。依据是站内经济性，不是站外效率：3.3 节已经用潘婷洗发水 189 篇 / 均 2,281 证明了洗发水内容本身不是低效品类，所以这条建议的理由必须说清楚。</p>
+  <table>
+    <thead><tr><th>产品线</th><th>7 月实际（品类标签口径）</th><th>单篇均互动</th><th>站内类目确收 / 篇</th><th>建议 8 月篇数</th><th>调整</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td><b>护发素 / 发膜</b></td><td>46 篇（30.7%）</td><td><b>469</b></td><td><b>1.60w</b></td><td><b>72 篇</b></td><td class="up">+26 篇</td></tr>
+      <tr><td>洗发水</td><td>97 篇（64.7%）</td><td>289</td><td>0.067w</td><td>71 篇</td><td class="down">−26 篇</td></tr>
+      <tr><td>头皮护理</td><td>7 篇（4.7%）</td><td>357</td><td>1.52w（防脱精华类目）</td><td>7 篇</td><td>不变</td></tr>
+      <tr class="total"><td>已归类合计</td><td>150 篇</td><td>加权 <b>347</b></td><td>—</td><td>150 篇</td><td>加权 <b>379</b>（+9.0%）</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion">
+    <b>先说清楚这条动作的收益有多小、又为什么仍然值得做。</b>单纯按 7 月两条线的实际单篇均互动、总篇数固定 150 篇、只改配比（发膜 72 : 洗发水 71 : 头皮 7），加权均互动从 347 提到 379，只 +9.0%<span class="ev infer">逻辑推演</span>。<b>站外互动这一侧的收益是有限的，真正的理由在站内：每篇笔记对应的站内类目确收，发膜 1.60w、洗发水系 0.067w，差 24 倍。</b>同样 26 篇的资源，放在发膜一侧对应的类目盘子大 24 倍。这不是"洗发水做不出内容"，是"洗发水做出的内容在店里接不住"。<br>
+    <b>钱从哪来：不用额外掏。</b>逐篇归类口径下洗护线均条报价只有 444 元、发膜 1,289 元（商业笔记口径 726 元 vs 2,012 元），砍掉的洗护条数本身释放不出多少预算；真正的置换对象是<b>条数额度与达人档期</b>，而 8 月的新增发膜预算可以直接来自 4.3 的停投动作（ROI &lt; 0.6 的 8 位达人，1.84w）。<b>换句话说 4.2 与 4.3 是同一笔钱的两端，不是两笔支出</b> <span class="ev infer">逻辑推演</span>。校准依据见 2.5.1。
+  </div>
+  <div class="trend-grid">
+    <div class="tcard green">
+      <h4>发膜提到 72 篇是有天花板依据的</h4>
+      Off&amp;Relax 40 篇做到均 708、芬浓 32 篇做到均 733、吕 Ryo 9 篇做到均 1,079 <span class="ev hard">硬数据</span>。发膜赛道 11 家里 7 月篇数最高的是潘婷 321、卡诗 284，函得仕 46 篇远未触及供给上限。<b>72 篇仍在同量级区间内，不需要抢头部达人档期。</b>
+      </div>
+    <div class="tcard amber">
+      <h4>洗发水砍到 71 篇，但要改角度不是单纯减量</h4>
+      7 月洗发水 97 篇里"控油蓬松"38 篇均互动只 126（内容母题口径），是全线最低；"防脱洗发水"90 篇均 304 <span class="ev hard">硬数据</span>。同时品牌词侧防脱洗护词每万曝光成交仅 1,096 元、全月只出 13 件。<b>建议：控油蓬松线先暂停或换角度重测，防脱线保留但从"功效直推"改为"头皮场景 + 实测"。</b>
+    </div>
+    <div class="tcard blue">
+      <h4>头皮护理 7 篇不动，但它是唯一的观察位</h4>
+      头皮护理 7 篇 / 均 357 / CPE 3.13，效率介于发膜与洗发水之间，且对应站内"防脱精华"类目确收 1.52w <span class="ev hard">硬数据</span>。样本太小不足以下判断，<b>建议保持 7 篇作为固定观察组</b>，8 月用同样篇数看效率是否稳定，再决定 9 月是否加量。
+    </div>
+  </div>
+  <p class="mini">本节篇数与均互动全部取<b>平台品类标签口径</b>（7 月已归类 150 篇，覆盖率 72%），跨品牌可比；"站内类目确收/篇"分子来自 CIA 类目确收、分母来自<b>内容母题口径</b>（按笔记标题自建，发膜 51 篇、洗发水系 128 篇），两个口径的篇数不同，故该列为量级参考而非精确单位经济 <span class="ev side">旁证</span>。加权均互动的推演固定了两条线各自的单篇效率不随篇数变化，这一假设在增量 26 篇的幅度内可接受，但若发膜篇数翻倍到 90 篇以上则可能因优质达人耗尽而衰减 <span class="ev infer">逻辑推演</span>。</p>
+</section>
+
+<section>
+  <h3>4.3 第三件事：把 44% 的星任务预算从低效笔记里挪出来</h3>
+  <p class="h2sub">这一节只用星任务 21 条笔记的真实预算与真实站内成交（唯一的非推演数据），因此结论可以直接执行。</p>
+  <div class="full-chart"><canvas id="ch_budget3"></canvas></div>
+  <table>
+    <thead><tr><th>预算档位</th><th>条数</th><th>预算合计</th><th>预算份额</th><th>任务 GMV</th><th>GMV 份额</th><th>ROI</th><th>档内 ROI 区间</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>≤ 880 元（直发 ZF）</td><td>6</td><td>3,410 元</td><td>8.2%</td><td>6,013 元</td><td>6.1%</td><td>1.76</td><td>0.18 – 4.27</td><td><span class="badge info">便宜但不成交</span></td></tr>
+      <tr class="top2"><td>1,980 – 2,750 元（腰部报备）</td><td>14</td><td><b>33,660 元</b></td><td><b>81.2%</b></td><td>72,460 元</td><td>73.9%</td><td>2.15</td><td class="down"><b>0.19 – 16.19</b></td><td><span class="badge warn">方差 85 倍</span></td></tr>
+      <tr class="top1"><td>≥ 4,400 元（头部实测视频）</td><td>1</td><td>4,400 元</td><td>10.6%</td><td>19,635 元</td><td>20.0%</td><td><b>4.46</b></td><td>唯一样本</td><td><span class="badge good">最值得加投</span></td></tr>
+      <tr class="total"><td>合计</td><td>21</td><td>41,470 元</td><td>100%</td><td>98,108 元</td><td>100%</td><td>2.37</td><td>0.18 – 16.19</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="insight-card">
+    <b>最重要的发现不是"哪个档位好"，而是"档位几乎不解释效果"。</b>1,980–2,750 元这一档 14 条笔记，ROI 从 0.18 到 16.19，档内方差 85 倍——同样的钱、同样的形式、同样的产品，结果差两个数量级<span class="ev hard">硬数据</span>。<b>这意味着预算档位不是决策变量，达人选择才是。</b>加价到 2,750 元并不能买到确定性；最贵的三条（2,750 元 × 3：金鲨鲨 0.55、是卷卷呀 0.42、荔枝战神 0.21）反而全在末位。
+  </div>
+  <table>
+    <thead><tr><th>动作</th><th>涉及金额</th><th>依据</th><th>预期</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td><b>砍：ROI &lt; 0.6 的 8 条笔记不再续投</b><br><span class="mini">挖宝战士 0.58、金鲨鲨 0.55、是卷卷呀 0.42、早睡公主k 0.31、荔枝战神 0.21、金知知 0.21、无聊熊 0.19、丙欣研 0.18</span></td><td><b>18,370 元</b><br>占 7 月星任务预算 <b>44.3%</b></td><td>8 条合计投入 18,370 元只换回 6,326 元任务 GMV（合计 ROI 0.34）；其中 5 条进店成本超过 11 元，是全月均值 3.78 元的 3 倍以上 <span class="ev hard">硬数据</span></td><td>释放 1.84w，且不损失可观 GMV（8 条仅占任务 GMV 6.4%）</td></tr>
+      <tr class="top1"><td><b>加：头部实测视频从 1 条加到 3 条</b></td><td>+8,800 元</td><td>唯一一条 4,400 元视频（发膜实测）ROI 4.46、进店成本 2.99、成交 UV/进店 15.15%，三项全优于全月均值 <span class="ev hard">硬数据</span>；但样本只有 1 条，属高置信方向、低置信量级</td><td>先加到 3 条验证可复制性，不一次性押注 <span class="ev infer">逻辑推演</span></td></tr>
+      <tr><td><b>加：5,000–1w 与 1w–10w 粉丝层加投</b></td><td>+6,000 元左右</td><td>这两层共 59 位达人（占人数 46%）撑起 79% 的互动，人均互动 563 / 700，是全月唯一"人数占比 &lt; 互动占比"的两层 <span class="ev hard">硬数据</span></td><td>把腰部作为主干道，而非用低价 KOC 铺量</td></tr>
+      <tr><td><b>不加：直发 ZF 保持 6 条</b></td><td>0</td><td>CPE 1.69 元、进店成本 2.17 元，都是全月最低，但成交 UV/进店只有 <b>4.45%</b>，不到报备笔记的一半 <span class="ev hard">硬数据</span></td><td>它买到的是便宜流量而不是买家，作为流量补充保留，不作增量主力</td></tr>
+      <tr><td><b>复制：Top1 笔记的形式而非达人</b></td><td>—</td><td>细思鼻孔单条 2,530 元换回 40,968 元（ROI 16.19，占任务 GMV 41.8%），进店成本 0.99 元、成交 UV/进店 18.29%，同价位内表现最好 <span class="ev hard">硬数据</span></td><td>剔除这条后全月 ROI 从 2.37 掉到 1.47——<b>不能把 2.37 当作可复制的基准</b> <span class="ev hard">硬数据</span></td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion amber">
+    <b>一个被数据否掉的假设，记录在此以免 8 月重复推演。</b>7 月有三条"挖宝"系达人笔记（挖宝战士、火火爱挖宝、一碗水（挖宝版）），一度怀疑是一个整体低效的矩阵。实际合计 5,280 元换回 5,681 元，ROI 1.08，接近盈亏平衡；三条中只有挖宝战士（0.58）偏弱，另两条为 1.33 与 1.45 <span class="ev hard">硬数据</span>。<b>"挖宝系矩阵整体低效"这个假设不成立，不应作为 8 月的排除依据。</b>
+  </div>
+  <p class="mini">口径：预算为星任务后台真实结算金额（非平台预估报价），任务 GMV 为默认归因窗口下任务商品站内成交。按 30 日归因窗，7 月任务 GMV 增至 10.37w、ROI 2.50，档位排序不变。21 条笔记均为发膜线，覆盖 7 月 46 篇发膜笔记的 45.7%、全部 207 篇的 10.1%，故本节结论只适用于发膜报备与直发两类内容。"ROI &lt; 0.6"的阈值取自 21 条的分布断层（第 14 名 0.58 与第 13 名 0.91 之间），非行业标准 <span class="ev infer">逻辑推演</span>。</p>
+</section>
+
+<section>
+  <h3>4.4 执行清单</h3>
+  <p class="h2sub">按"多久能见效 × 需要多少资源"排序。P0 为本周即可动、且几乎零成本的动作。</p>
+  <table>
+    <thead><tr><th>优先级</th><th>动作</th><th>对应证据</th><th>负责环节</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td><span class="badge hot">P0</span></td><td><b>评论区值守：所有含"哪里买""多久见效""怎么买"的评论 24 小时内回复并挂店铺链接</b></td><td>7 月采集到的 149 条评论中，"多久见效"5 次、"哪里买"3 次，全部未见品牌回复；全月评论总量 3,706 条，采集覆盖率仅约 4%，实际待回复量应远高于此 <span class="ev side">旁证</span></td><td>店铺客服 / 内容运营</td></tr>
+      <tr class="top1"><td><span class="badge hot">P0</span></td><td><b>发膜<u>条数</u>从 46 提到 70 以上，本月内完成排期（是加条数不是加预算）</b></td><td>3.2 节：发膜内均互动 469 排 11 家第 6、发膜 CPE 3.29 元低于同档；4.2 节：站内类目确收/篇差 24 倍；2.5.1：预算已有过半在发膜，缺的是条数密度</td><td>投放</td></tr>
+      <tr class="top1"><td><span class="badge hot">P0</span></td><td><b>停掉洗护线的低价打卡型铺量（约 300 元及以下档，"每天防脱养发打卡"系列）</b></td><td>2.5.1：逐篇归类口径下洗护线 100 篇均互动仅 192（发膜 492 的 39%）、均条报价 444 元，条数上占 48.3% 但金额只占 32.7%——它稀释的是品牌均互动与话题份额，而不是在消耗预算 <span class="ev side">旁证</span></td><td>投放 / 内容运营</td></tr>
+      <tr class="top1"><td><span class="badge hot">P0</span></td><td><b>停投 ROI &lt; 0.6 的 8 位达人，释放的 1.84w 全部转入发膜线</b></td><td>4.3 节：8 条 18,370 元换回 6,326 元，仅占任务 GMV 6.4%</td><td>投放</td></tr>
+      <tr><td><span class="badge warn">P1</span></td><td><b>48 小时站内承接：发布后两日内保证"函得仕发膜"等核心词的搜索承接位与库存</b></td><td>星任务口径下进店中搜索占比从 38.6% 抬到 64.0%，链路已经高度依赖搜索承接；单个词"函得仕发膜"吃掉词簇成交的 59.0% <span class="ev hard">硬数据</span></td><td>站内运营</td></tr>
+      <tr><td><span class="badge warn">P1</span></td><td><b>话题收敛：把分散在 6 个品类词话题上的内容集中到「#函得仕 + #发膜」双话题</b></td><td>话题 30 日新增笔记里 #函得仕 113 篇、#防脱洗发水 69、#防脱精华 55、#发膜 52，品类词话题合计已超过品牌词话题，品牌词沉淀被稀释 <span class="ev side">旁证</span></td><td>内容运营</td></tr>
+      <tr><td><span class="badge warn">P1</span></td><td><b>控油蓬松线暂停或换角度重测（当前 38 篇 / 均 126，全线最低）</b></td><td>2.5 节内容母题口径；同时品牌词侧防脱洗护词每万曝光成交仅 1,096 元、全月出 13 件</td><td>内容策划</td></tr>
+      <tr><td><span class="badge warn">P1</span></td><td><b>核实"高加购、零成交"是否为任务规则导致</b></td><td>全月加购/进店从 24.4% 跳到 52.6%，且集中在最差的几条笔记（年糕能能 99.2% 加购率但成交 UV/进店仅 0.67%、金知知 90.4%、丙欣研 87.3%），而最好的两条只有 40.6% 与 24.3% <span class="ev side">旁证</span></td><td>投放 / 平台对接</td></tr>
+      <tr><td><span class="badge info">P2</span></td><td><b>补 1–2 位垂类头部（1w–10w 层），用于承接 3.3 节验证的"高单价实测视频"路径</b></td><td>4.3 节：唯一一条 4,400 元实测视频 ROI 4.46；1w–10w 层人均互动 700，为全月最高的可负担层</td><td>投放</td></tr>
+      <tr><td><span class="badge info">P2</span></td><td><b>合规对齐：37 篇"非商业但平台返回报价"的笔记（合计 2.69w）核实报备状态</b></td><td>全量 129 篇带报价笔记中，92 篇标记为商业合作、37 篇未标记但平台仍给出报价合计 26,938 元，口径不明 <span class="ev side">旁证</span></td><td>投放 / 法务</td></tr>
+      <tr><td><span class="badge info">P2</span></td><td><b>提升笔记挂车率：从 10.1% 提到 25% 以上</b></td><td>7 月 207 篇中只有 21 篇有笔记级站内数据，其余 90% 的内容无法归因，这是本次分析最大的结构性盲区</td><td>投放 / 平台对接</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h3>4.5 8 月复盘只需要看这六个数</h3>
+  <p class="h2sub">每一条都对应上面的一个动作，且都能在 9 月初用同样的四套数据源复现。设计原则：如果某条动作有效，对应指标必须动；如果指标没动，说明动作没做或判断错了。</p>
+  <table>
+    <thead><tr><th>#</th><th>指标</th><th>7 月基线</th><th>8 月目标</th><th>验证哪条动作</th><th>取数口径</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>进店成本</b></td><td>3.78 元</td><td>≤ 3.00 元</td><td>4.3 砍低效 + 加头部实测</td><td>星任务后台，默认归因窗</td></tr>
+      <tr><td>2</td><td><b>成交 UV / 进店 UV</b></td><td>11.20%</td><td>≥ 13.0%（回到 6 月 12.95% 之上）</td><td>4.2 换产品线 + 4.4 P1 站内承接</td><td>星任务后台，默认归因窗</td></tr>
+      <tr><td>3</td><td><b>发膜篇数占比</b>（<u>条数</u>口径）</td><td>30.7%（46 / 150 已归类）</td><td>≥ 48%</td><td>4.2 条数配比调整</td><td>乾坤仪品类标签口径，仅验证条数、不代表预算</td></tr>
+      <tr><td>4</td><td><b>品牌词簇搜索 ipvuv 日均</b></td><td>2,010</td><td>≥ 2,300</td><td>4.4 P1 话题收敛 + 站内承接</td><td>CIA 搜索词 × 日，品牌词簇 like 枚举</td></tr>
+      <tr><td>5</td><td><b>笔记挂车率</b></td><td>10.1%</td><td>≥ 25%</td><td>4.4 P2 挂车率</td><td>星任务笔记数 ÷ 乾坤仪全月笔记数</td></tr>
+      <tr><td>6</td><td><b>单篇均互动（10 家同量级层内排名）</b></td><td>228，排 10 / 10</td><td>≥ 340，且不再垫底</td><td>整体，尤其 4.2 与 4.3</td><td>乾坤仪竞争集，10 家同口径重取</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion green">
+    <b>一条自我否证条款。</b>如果 8 月执行了 4.2 与 4.3 之后，进店成本没有降到 3.0 元以下、成交 UV/进店也没有回到 13%，那么"断点在产品线配比"这个归因就是错的，真正的断点更可能在站内承接（详情页、价格、库存、评价）或在人群质量，应立即转向站内诊断而不是继续调整站外配比 <span class="ev infer">逻辑推演</span>。<b>本报告的核心判断是可被 8 月数据推翻的，这是它作为决策依据的前提。</b>
+  </div>
+  <div class="warning-banner">
+    <b>两个必须并行取数的对照组。</b>①<b>大盘对照</b>：10 家同量级层 8 月的均互动。如果同量级层继续 +49% 而函得仕只 +20%，那么"追上"其实还是在掉份额，这在 7 月已经发生过一次。②<b>竞品对照</b>：诗裴丝与馥绿德雅 8 月是否延续 3–4 倍的放量。若延续，腰部达人价格窗口会关闭，4.3 的加投动作需要提前到 8 月上旬完成排期 <span class="ev infer">逻辑推演</span>。
+  </div>
+  <p class="mini">目标值推导：进店成本 3.00 元取自"砍掉 8 条低效笔记后剩余 13 条"的实测重算值——预算 41,470 − 18,370 = 23,100 元，进店 UV 10,968 − 2,857 = 8,111，即 <b>2.85 元</b>，故 3.00 元是一个只靠停投即可达成、不依赖新素材的保守目标；成交 UV/进店 13.0% 取 6 月实际 12.95% 上取整；发膜篇数占比 48% 对应 4.2 表中 72 / 150 的已归类比例；品牌词 ipvuv 2,300 取 7 月互动 TOP10 日的实际搜索 UV 均值 2,297；均互动 340 取 10 家同量级层 6 月均值 324 上浮约 5%。<b>以上均为基于 7 月实测的推演目标，不构成对结果的承诺</b> <span class="ev infer">逻辑推演</span>。</p>
+</section>
+<div class="parthead">
+  <div class="pn">附录　口径、校准与缺口</div>
+  <h2>这份报告哪些数能用、哪些不能用、为什么</h2>
+  <div class="pd">四套数据源交叉时最大的风险不是算错，而是把一个不可用的字段当成硬数据用下去。以下四份附录记录本次全部校准过程与已知缺口，供后续月份复用，也供任何要引用本报告数字的人先读。</div>
+</div>
+
+<section>
+  <h3>附录 A　乾坤仪三个核心字段的可信度：两个可用，一个必须弃用</h3>
+  <p class="h2sub">校准方法：用淘宝星任务后台 21 条笔记的<b>真实结算预算</b>与<b>真实阅读/互动 UV</b>，逐条对照乾坤仪对同一批笔记的预估值。这是本次唯一能做到"平台预估 vs 真实值"逐条比对的样本。</p>
+  <table>
+    <thead><tr><th>字段</th><th>用途</th><th>校准结果</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td><code>businessPricePredict</code><br>预估投放金额</td><td>CPE、投放规模、竞争集投放对比</td><td>21 条真实结算预算合计 <b>41,470 元</b>，乾坤仪预估合计 <b>40,660 元</b>，准确率 <b>98.0%</b>；逐条看 <b>19 / 21 落在 ±10% 区间内</b> <span class="ev hard">硬数据</span></td><td><span class="badge good">可用</span> 10.91w 投放分母、所有 CPE 与 ROI 分母均建立在此字段上，校准后可作硬数据引用</td></tr>
+      <tr class="top1"><td><code>interactiveCount</code><br>互动量</td><td>互动总量、单篇均互动、竞争集份额</td><td>乾坤仪互动量 ÷ 星任务真实互动 UV = <b>1.053</b>，偏差 5.3%，方向稳定（乾坤仪略高，因口径含部分重复互动）<span class="ev hard">硬数据</span></td><td><span class="badge good">可用</span> 全文互动量、均互动、份额、CPE 分母均使用此字段</td></tr>
+      <tr class="top1"><td><code>predReadnum</code><br>预估阅读量</td><td>（原用于阅读量、互动率、CPM）</td><td><b>它是一个派生字段，不是观测值。</b>逐篇 <code>predReadnum ÷ interactiveCount</code> 高度集中在 35 附近：函得仕 7 月 191 篇中位数 <b>38.29</b>、均值 38.45、标准差 12.54；潘婷 7 月 567 篇中位数 34.30；潘婷 6 月 871 篇中位数 38.44。与真实阅读 UV 对照，整体高估 <b>5.71 倍</b>，逐条高估中位 7.19 倍、区间 1.73–23.37 倍 <span class="ev hard">硬数据</span></td><td><span class="badge hot">弃用</span> 本看板已<b>整体删除"预估阅读"与"互动率"两个指标</b>，包括竞争集表格中的对应列</td></tr>
+    </tbody>
+  </table>
+  <div class="insight-card">
+    <b>为什么这一条校准值得单独写一份附录。</b>如果不弃用 <code>predReadnum</code>，全月阅读量会被算成 156.85w、互动率会被算成 3.01%，结论会是"曝光很大但互动率偏低，应优化内容吸引力"。而用星任务真实阅读 UV 换算，21 条笔记的真实阅读只有 <b>9.55w</b>，真实互动率 <b>16.57%</b>（15,824 互动 UV ÷ 95,525 阅读 UV）<span class="ev hard">硬数据</span>——<b>方向完全相反：内容的互动效率其实很高，问题在覆盖人数太少、以及进店后不成交。</b>一个派生字段足以让整份报告的诊断反过来。
+  </div>
+  <div class="conclusion amber">
+    <b>一处仍未解释的巧合，记录待查。</b>潘婷 CPE 从 3.25 降到 1.90（−41.5%）、函得仕从 3.92 降到 2.31（−41.1%），两个体量差 18 倍的品牌在同一个月出现几乎同幅度的下降 <span class="ev side">旁证</span>。<code>businessPricePredict</code> 虽已被证明在 7 月对真实预算准确（98.0%），但 6 月无对应校准样本，因此<b>无法排除该字段的定价模型在 6→7 月之间发生过口径调整</b>。故本看板把"单位成本下降 41%"作为方向性判断使用，不作为议价成果结算，也不外推到 8 月。
+  </div>
+  <p class="mini">另一个已验证的口径细节：21 条星任务笔记的 <code>noteIsCooperate</code> 全部为 1，<b>包括 6 条直发（ZF）笔记</b>。这意味着"商业口径"（92 篇 / 109,145 元）确实覆盖了带商业属性的全部内容，是本报告的正式投放分母。另有 37 篇未标记商业合作但平台仍返回报价（合计 26,938 元），口径不明，作为不确定性上界处理：全量 129 篇 / 136,083 元 / CPE 2.88 元。跨品牌比较时两个口径必须各自对齐，混用会得出错误结论（见 3.3 节第二张卡）。</p>
+</section>
+
+<section>
+  <h3>附录 B　三套产品线口径为什么都要留，以及一处不对账</h3>
+  <p class="h2sub">产品线拆分有三种做法，篇数与互动都不一致。本看板同时保留，但严格分工，任何一处都标明用的是哪一套。</p>
+  <table>
+    <thead><tr><th>口径</th><th>怎么来的</th><th>7 月篇数 / 互动</th><th>优点</th><th>缺点</th><th>本看板用在哪</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td><b>品类标签口径</b>（主口径）</td><td>平台对每篇笔记打的品类标签，一篇一类</td><td>已归类 150 篇（覆盖率 72%）：洗发水 97 / 发膜 46 / 头皮 7</td><td><b>跨品牌可比</b>，6 月与 7 月覆盖率完全一致（均 72%），可做环比</td><td>28% 笔记未打标；标签本身有误判（馥绿德雅被误标"假发片"）；<b>只存在于聚合接口，笔记层字段为空，无法逐篇复核</b></td><td>3.2 发膜赛道、4.2 配比建议、所有竞争集内品类比较</td></tr>
+      <tr><td><b>内容母题口径</b>（辅口径）</td><td>按笔记标题关键词自建，一篇可同时归入多条线</td><td>提及合计 212 篇（&gt; 全月 207 篇）/ 6.04w 互动（&gt; 全月 4.72w）</td><td>颗粒度更细（能区分"防脱洗发水"与"控油蓬松"），<b>可与站内叶子类目对齐</b></td><td><b>是提及口径不是归属口径</b>，合计大于全月总量，不能算份额</td><td>2.5 站内类目对齐、4.4 控油蓬松线判断</td></tr>
+      <tr><td><b>逐篇归属口径</b>（校准专用）</td><td>207 篇逐篇唯一归类：星任务实证 &gt; 产品名词 &gt; 效果场景词，另设"全线综合"与"无线索"两桶不强分</td><td>合计 207 篇 / 4.72w，与全月总量严格对账：发膜 37 / 洗护 100 / 全线 19 / 双线 2 / 无线索 49</td><td><b>唯一能同时给出笔记数、金额、互动三口径份额</b>且合计等于全月总量，可算份额；归类规则公开可复核</td><td>词表自建带主观性；68 篇（31.0% 报价）归属未定，故只能给区间</td><td>2.5.1 校准、结论二的三口径分述</td></tr>
+    </tbody>
+  </table>
+  <div class="warning-banner">
+    <b>一处已知不对账，必须在引用品类内 CPE 前知道。</b>品类标签口径下的分品类投放金额，7 月为洗发水 76,780 + 发膜 70,990 + 头皮 7,840 = <b>155,610 元</b>，而品牌口径的商业投放只有 <b>109,145 元</b>；6 月同样如此（151,084 元 vs 约 120,200 元）<span class="ev hard">硬数据</span>。差额约 4.6w，占品牌口径 43%。<br>
+    最可能的原因是<b>一篇笔记被计入多个品类标签时投放金额被重复计数</b>，但平台未提供口径说明，无法证实。因此本看板的处理是：<b>品类内 CPE 仅作同赛道内相对比较（旁证级），品牌口径 10.91w 是唯一用于计算全局 ROI 的投放分母。</b>凡出现品类内 CPE 的地方均已标注旁证。
+  </div>
+  <p class="mini">三套口径在发膜线上的数值差异：品类标签 46 篇 / 均 469，内容母题 51 篇 / 均 475，逐篇归属 37 篇 / 均 492（差异主要来自"全线综合"19 篇不再被强分到任一条线）。数值接近但不等同，全文任何一处都不做互换代入。洗发水线差异更大：品类标签 97 篇，内容母题 128 篇（防脱 90 + 控油蓬松 38，因一篇笔记可同时提及两条线而偏高），逐篇归属 100 篇。<b>三套口径在方向上一致——条数都是洗护线多于发膜</b>；但只有逐篇归属口径能同时给出金额份额，而金额份额指向发膜（见 2.5.1）。</p>
+</section>
+
+<section>
+  <h3>附录 C　四套系统之间的对账结果</h3>
+  <p class="h2sub">四套数据源各自独立采集，同一件事往往有多个数字。以下是全部已做过的对账，含通过项与不可对账项。不可对账不等于有错，多数是口径本身不同。</p>
+  <table>
+    <thead><tr><th>对账项</th><th>系统 A</th><th>系统 B</th><th>偏差</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td>发膜品类成交金额</td><td>棱镜/天玑</td><td>CIA</td><td><b>0.00%</b></td><td><span class="badge good">对账通过</span> 两套系统的成交口径一致，可互相印证</td></tr>
+      <tr class="top1"><td>CIA 日粒度加总 vs 月度基准</td><td>CIA 日表加总</td><td>CIA 月度</td><td><b>0.00%</b></td><td><span class="badge good">对账通过</span> 逐日序列可直接用于回归与相关性分析</td></tr>
+      <tr><td>搜索 UV / 曝光量</td><td>棱镜（曝光/展现口径）</td><td>CIA（<code>ipvuv</code> 访客口径）</td><td>约 <b>3.3 倍</b></td><td><span class="badge warn">不可对账</span> 口径本质不同（一次访客可产生多次曝光），两者只能各自成序列、不可换算</td></tr>
+      <tr><td>函得仕 7 月互动量</td><td>乾坤仪平台聚合 47,211</td><td>逐篇明细合计 47,225</td><td>0.03%</td><td><span class="badge good">可忽略</span> 属聚合舍入差异；全文统一采用逐篇口径 47,225（表述为 4.72w）</td></tr>
+      <tr><td>达人分层表互动合计</td><td>分层表 47,169</td><td>逐篇明细 47,225</td><td>56（0.12%）</td><td><span class="badge info">已定位</span> 4 篇笔记的 <code>userAttribute</code> 字段为空，无法归入任何粉丝层，故分层表少 56 互动</td></tr>
+      <tr><td>星任务全店 GMV vs 任务 GMV</td><td>全店 13.28w</td><td>任务商品 9.81w</td><td>差 3.47w</td><td><span class="badge info">非对账项</span> 全店口径含非任务商品成交，两者是包含关系而非同一指标，本报告 ROI 一律用任务 GMV</td></tr>
+      <tr><td>分品类投放 vs 品牌投放</td><td>品类标签合计 155,610 元</td><td>品牌商业口径 109,145 元</td><td><b>+43%</b></td><td><span class="badge hot">不对账</span> 原因见附录 B，品类内 CPE 降级为旁证</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion blue">
+    <b>对账通过的两项恰好是最关键的两项。</b>棱镜与 CIA 的成交金额零偏差，说明 2.2 节"品牌词簇成交 24.09w"这条链路的分子是可靠的；CIA 日粒度与月度零偏差，说明 2.2 节 <b>r = 0.617</b> 的相关性分析建立在干净的逐日序列上，不是数据拼接的产物 <span class="ev hard">硬数据</span>。<b>本报告最核心的两条因果链，其数据基础是经过交叉验证的。</b>
+  </div>
+</section>
+
+<section>
+  <h3>附录 D　数据缺口清单：这份报告回答不了的问题</h3>
+  <p class="h2sub">按对结论的影响程度排序。列出缺口本身也是结论的一部分——它决定了哪些判断只能停在旁证或推演级。</p>
+  <table>
+    <thead><tr><th>#</th><th>缺口</th><th>影响了哪个判断</th><th>后续怎么补</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td>1</td><td><b>90% 的笔记（186 / 207 篇）没有笔记级站内数据</b></td><td>这是本次分析最大的结构性盲区。所有"进店成本""成交 UV/进店"的实测结论都只来自 21 条发膜笔记，无法外推到 115 篇自然笔记与全部洗发水笔记</td><td>4.4 P2：把挂车率从 10.1% 提到 25% 以上；这是唯一的解</td></tr>
+      <tr class="top1"><td>2</td><td><b>跨类目转化不可得</b>——洗发水笔记是否间接带动发膜成交，CIA 侧无法回答（需人群包，走达摩盘）</td><td>4.2 配比建议的最主要反驳点。本看板已给出反向证据（洗发水类目买家同比负增长、环比 −28.1%；防脱洗护词每万曝光成交仅 1,096 元），但不构成证明</td><td>在达摩盘建"洗发水笔记触达人群"包，看其在发膜类目的成交转化</td></tr>
+      <tr class="top1"><td>3</td><td><b>乾坤仪品类标签无法逐篇审计</b>——207 篇笔记级明细里 <code>categoryName</code> / <code>categoryNum</code> 全为空，品类归属只存在于平台聚合接口的二次打标结果中，既不能按篇复核也不能复现；已归类覆盖率 72%（150 / 207）</td><td>2.5 节"洗发水 97 篇 vs 发膜 46 篇"这一条数结论<b>只有单一来源且不可验证</b>，这是 2.5.1 必须自建逐篇归类作为第二口径的直接原因；也是发膜金额份额只能给区间（40.6%–67.4%）而不能给点值的原因</td><td>向平台索取打标规则与字段说明；在此之前每期都需用自建词表做双口径交叉，并披露待分配比例</td></tr>
+      <tr><td>4</td><td><b>6 月逐篇明细未导出</b>——6 月只有品类聚合数（洗发水 56 篇 / 护发素发膜 38 篇），没有笔记级标题与报价</td><td>2.5 节"加权均互动 386 → 347、结构漂移贡献约四成"无法用第二口径复核，证据级别只能停在<b>单源旁证 + 逻辑推演</b>；6 → 7 月 56 → 97 篇的条数漂移同样只有单一来源</td><td>补导 6 月逐篇明细（约 1 次导出额度），即可把 2.5 的分解升级为双口径实测</td></tr>
+      <tr><td>5</td><td><b>渠道 × 类目交叉口径不可得</b>（现有渠道日表不支持确收字段）</td><td>无法回答"手淘搜索带来的成交里有多少是发膜"，故 2.6 节手淘店铺 36.71w 只能作为区间上限提示</td><td>需另找支持渠道 × 类目 × 确收三维交叉的数据表</td></tr>
+      <tr><td>6</td><td><b>新老客分组在 CIA 只返回聚合值</b>，无法按渠道或类目拆分</td><td>月内复购率 17.9%、新客占比等只能作全店口径使用，不能落到发膜线</td><td>圈人群走达摩盘</td></tr>
+      <tr><td>7</td><td><b>馥绿德雅 7 月品类标签几乎全部缺失</b>，且部分被平台误标为"假发片"</td><td>3.2 发膜赛道表只有 11 家而非 12 家；馥绿德雅（7 月互动 49.83w、爆文 132 篇为 13 家最高）的发膜数据标记为<b>不可得（不是 0）</b></td><td>用标题关键词自建其发膜口径，作为下期补充；或等平台修正标签</td></tr>
+      <tr><td>8</td><td><b>阿道夫两月预估投放均不可得</b>；<b>卡诗 2,921 篇仅返回 0.75w 投放</b>（明显失真）</td><td>3.1 竞争集 CPE 列中这两家不参与排序；阿道夫标"不可得"而非 0</td><td>无解，属平台数据覆盖问题，只能在表内标注</td></tr>
+      <tr><td>9</td><td><b>评论数据双重受限</b>：采集仅 149 条（起于 07-14，覆盖 17 篇笔记），占全月 3,706 条评论的约 4%；且点赞数恒为 0、情感模型对中文疑问句误判（"怎么能买到函得仕"被标为消极）</td><td>2.4 节负面率 14.7% 只能理解为<b>上限</b>；高频词表为小样本旁证</td><td>4.4 P0 的评论区值守本身就会产生全量评论数据</td></tr>
+      <tr><td>10</td><td><b>CIA 品类词不可直接取数</b>（词表未覆盖纯品类词），只能用 like 枚举拿到品牌词簇</td><td>2.2 节只能做"品牌词 vs 品牌+品类组合词"的拆解，无法做"品牌词 vs 纯品类词"的份额对比</td><td>棱镜侧有品类大盘，但口径与 CIA 不可换算（见附录 C 第 3 行）</td></tr>
+      <tr><td>11</td><td><b>棱镜 31 天窗口两次超时</b>，大盘基准只跑通 7/1–7/7 一个 7 天窗口</td><td>2.2 节的品类大盘对照只有 7 天样本，函得仕已用同一 7 天窗口对齐，同窗口比同窗口，但不能代表全月</td><td>按 7 天一次分 4–5 次取满 31 天；成交金额与搜索 UV 可跨窗相加，但 query 去重数不可加</td></tr>
+      <tr><td>12</td><td><b>乾坤仪话题模块恒为 30 日新增口径</b>（约 07-18 ~ 08-16），且 SOV 仅提供 7/30/90 天固定窗口</td><td>话题数据与自然月口径不可相加；自然月份额必须自建竞争集，<b>名单本身即是结论的一部分</b></td><td>已通过自建 13 家 / 10 家双口径解决；话题数据仅作趋势旁证</td></tr>
+    </tbody>
+  </table>
+  <div class="conclusion">
+    <b>把缺口摆出来的实际用途：它给了 8 月一个明确的补数顺序。</b>第 1 项（挂车率）解决后，第 2 项之外的大部分推演都能升级为实测；第 2 项需要达摩盘，是 4.2 配比建议能否被最终证实或推翻的关键；第 4 项只需一次导出额度，是性价比最高的一补；第 3、7、8、11 项属平台侧限制，短期只能标注而无法消除。<b>本报告中凡标注"逻辑推演"的结论，其升级路径都在这张表里。</b>
+  </div>
+</section>
+
+<div class="data-source">
+  <b>数据来源</b>　乾坤仪站外内容数据分析平台 · 小红书数据分析模块（笔记/达人/话题/品类标签/竞争集，逐篇明细经聚合接口按自定义时间窗提取）｜CIA 淘宝天猫数据（函得仕旗舰店 seller_id 2217532387835；店铺与类目确收、渠道支付、搜索词 × 叶子类目 × 日）｜棱镜 / 天玑搜索投放平台（搜索意图分类器口径，含发膜品类大盘基准）｜淘宝星任务后台（21 条 7 月 + 62 条 6 月笔记级站内引导明细，含默认归因窗与 30 日归因窗双口径）。<br>
+  <b>生成时间</b>　2026-08-18　<b>复盘周期</b>　2026-07-01 ~ 2026-07-31
+</div>
+
+</div>
+
+<script>
+/* ============ 公共变量 ============ */
+const P={primary:'#ff2442',p2:'#ff4d6d',p3:'#ff6b8a',blue:'#6366f1',green:'#10b981',amber:'#f59e0b',grey:'#cbd5e1',purple:'#a855f7'};
+const baseOpt={responsive:true,maintainAspectRatio:false};
+const days=['07-01','07-02','07-03','07-04','07-05','07-06','07-07','07-08','07-09','07-10','07-11','07-12','07-13','07-14','07-15','07-16','07-17','07-18','07-19','07-20','07-21','07-22','07-23','07-24','07-25','07-26','07-27','07-28','07-29','07-30','07-31'];
+const dInter=[251,4,513,5,52,1871,591,2834,780,2746,1170,13,2505,1764,2350,1925,492,509,23,1660,726,563,293,2405,47,948,5758,3151,4983,4223,2014];
+const dNote=[4,1,8,1,6,4,4,8,6,9,2,2,9,9,10,10,8,3,4,7,10,7,9,10,2,1,10,13,8,10,12];
+const dBiz=[1,0,1,0,0,2,1,4,3,5,1,0,6,5,6,3,4,0,0,4,4,2,1,6,0,1,5,8,6,7,6];
+const dSearchUV=[2185,1511,1470,1508,1556,1614,1478,2733,1967,1932,2212,2461,2270,1806,1960,1872,1768,1704,2017,1676,1513,1505,1573,1464,1512,1744,2724,2233,2619,2209,2823];
+const dKwIpv=[2001,1338,1177,1312,1268,1409,1334,2729,1346,1408,1974,2145,1915,1550,1654,1568,1509,1511,1868,1531,1325,1193,1256,1270,1248,1428,2817,2249,2570,2008,2711];
+const dSeIpv=[3093,2221,2152,2140,2222,2309,2028,3951,2833,2835,3146,3464,3408,2526,2761,2679,2589,2417,2960,2408,2163,2102,2266,2140,2219,2465,3872,3162,3679,3046,3954];
+const dayLab=dNote.map((_,i)=>(i+1)+'日');
+const fmtN=(n)=>n===null?'不可得':n.toLocaleString('en-US');
+const logTip={callbacks:{label:(c)=>c.dataset.label+'：'+c.parsed.y}};
+
+/* ============ 竞争集数据（13 家全集，7 月）============ */
+/* 字段序：品牌, 笔记数, 互动量, 爆文数, 预估投放(元), 单篇均互动, CPE(元), 互动份额%, 笔记份额%, 态势, badge */
+const SOV=[
+["潘婷PANTENE",692,1028631,107,1953490,1486,1.90,29.80,8.99,"发膜标杆·集中度驱动",'hot'],
+["诗裴丝Spes",1031,544467,88,801168,528,1.47,15.77,13.39,"洗护领跑者",'hot'],
+["馥绿德雅",930,498338,132,876069,536,1.76,14.44,12.08,"爆文王",'hot'],
+["卡诗KERASTASE",2921,444513,104,7500,152,0.02,12.88,37.95,"高端·海量长尾",'purple'],
+["清扬CLEAR",503,279105,69,892919,555,3.20,8.09,6.54,"战略收缩",'warn'],
+["Off&Relax",544,210270,57,737897,387,3.51,6.09,7.07,"直接对标",'info'],
+["若也Roye",326,93625,19,298121,287,3.18,2.71,4.24,"同量级",'info'],
+["吕Ryo",124,89908,37,257780,725,2.87,2.60,1.61,"效率标杆",'good'],
+["阿道夫ADOLPH",137,68949,19,null,503,null,2.00,1.78,"大众洗护·收缩",'info'],
+["丰添",96,57065,21,235848,594,4.13,1.65,1.25,"新势力放量",'purple'],
+["chillmore",127,56898,5,117328,448,2.06,1.65,1.65,"同量级",'info'],
+["函得仕",207,47211,14,109145,228,2.31,1.37,2.69,"量高效低",'warn'],
+["芬浓FINO",59,32833,9,151800,556,4.62,0.95,0.77,"小而精",'good']
+];
+document.getElementById('sovBody').innerHTML=SOV.map((r,i)=>{
+  const cls=r[0]==='函得仕'?'me':(i===0?'top1':i===1?'top2':i===2?'top3':'');
+  return '<tr'+(cls?' class="'+cls+'"':'')+'>'
+    +'<td><b>'+r[0]+'</b></td>'
+    +'<td>'+fmtN(r[1])+'</td>'
+    +'<td>'+fmtN(r[2])+'</td>'
+    +'<td>'+r[3]+'</td>'
+    +'<td>'+fmtN(r[4])+'</td>'
+    +'<td><b>'+fmtN(r[5])+'</b></td>'
+    +'<td>'+(r[6]===null?'—':r[6].toFixed(2))+'</td>'
+    +'<td>'+r[7].toFixed(2)+'%</td>'
+    +'<td>'+r[8].toFixed(2)+'%</td>'
+    +'<td><span class="badge '+r[10]+'">'+r[9]+'</span></td>'
+  +'</tr>';
+}).join('');
+
+/* ============ 发膜赛道数据（护发素/发膜品类标签内，7 月，11 家）============ */
+/* 字段序：品牌, 发膜笔记, 发膜互动, 发膜均互动, 发膜投放(元), 发膜CPE(元), 发膜互动份额%, 占该品牌互动%, 定位, badge */
+const MASK=[
+["潘婷PANTENE",321,524226,1633,1102321,2.10,62.5,51.0,"标杆",'hot'],
+["卡诗KERASTASE",284,216423,762,2499460,11.55,25.8,48.7,"高价买量",'purple'],
+["Off&Relax",40,28319,708,107198,3.79,3.4,13.5,"中量高效",'good'],
+["芬浓FINO",32,23448,733,97139,4.14,2.8,71.4,"单品类聚焦",'good'],
+["函得仕",46,21576,469,70990,3.29,2.6,45.7,"中游·可提效",'warn'],
+["诗裴丝Spes",120,12200,102,49441,4.05,1.5,2.2,"顺带铺量",'suren'],
+["吕Ryo",9,9714,1079,27200,2.80,1.2,10.8,"少而精",'good'],
+["若也Roye",5,1276,255,29600,23.20,0.2,1.4,"几乎退出",'suren'],
+["丰添",3,994,331,4520,4.55,0.1,1.7,"试水",'suren'],
+["清扬CLEAR",17,125,7,355,2.84,0.0,0.0,"已放弃",'suren'],
+["阿道夫ADOLPH",3,15,5,47,3.13,0.0,0.0,"已放弃",'suren']
+];
+document.getElementById('maskBody').innerHTML=MASK.map((r,i)=>{
+  const cls=r[0]==='函得仕'?'me':(i===0?'top1':i===1?'top2':i===2?'top3':'');
+  return '<tr'+(cls?' class="'+cls+'"':'')+'>'
+    +'<td><b>'+r[0]+'</b></td>'
+    +'<td>'+r[1]+'</td>'
+    +'<td>'+fmtN(r[2])+'</td>'
+    +'<td><b>'+fmtN(r[3])+'</b></td>'
+    +'<td>'+fmtN(r[4])+'</td>'
+    +'<td>'+r[5].toFixed(2)+'</td>'
+    +'<td>'+r[6].toFixed(1)+'%</td>'
+    +'<td>'+r[7].toFixed(1)+'%</td>'
+    +'<td><span class="badge '+r[9]+'">'+r[8]+'</span></td>'
+  +'</tr>';
+}).join('');
+
+/* ============ 星任务 21 条逐笔（真实预算 + 真实站内成交）============ */
+const STAR=[
+["细思鼻孔",2530,1223,466,16.19],["阿秋",4400,1292,223,4.46],["大以宝",550,345,26,4.27],
+["每日甜度+1",550,244,17,3.37],["我爱斯嘉丽",2200,627,83,2.95],["快乐小咪",2750,254,122,2.54],
+["BB小饼干",1980,1215,44,1.83],["一碗水（挖宝版）",2530,582,56,1.45],["火火爱挖宝",550,504,12,1.33],
+["幸福爆米花",2200,1278,44,1.19],["年糕能能",550,442,4,1.12],["鼯鼠小姐",1980,498,22,0.99],
+["一颗薯条",330,34,8,0.91],["挖宝战士",2200,1193,19,0.58],["金鲨鲨",2750,530,22,0.55],
+["是卷卷呀",2750,1411,21,0.42],["早睡公主k",2090,712,7,0.31],["荔枝战神（护肤版）",2750,488,11,0.21],
+["金知知",2530,1250,12,0.21],["无聊熊。",2420,1252,6,0.19],["丙欣研",880,450,3,0.18]
+];
+
+/* ============ PART 1 ============ */
+/* 01 ch_daily：7 月逐日互动量与发文节奏 */
+new Chart(document.getElementById('ch_daily'),{data:{labels:days,datasets:[
+  {type:'bar',label:'当日互动量',yAxisID:'y',data:dInter,backgroundColor:P.primary,borderRadius:6},
+  {type:'line',label:'当日笔记数',yAxisID:'y1',data:dNote,borderColor:P.blue,borderWidth:2.5,tension:.4,pointRadius:3},
+  {type:'line',label:'其中商业笔记',yAxisID:'y1',data:dBiz,borderColor:P.amber,borderWidth:2,borderDash:[5,4],tension:.4,pointRadius:0}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'7 月逐日互动量与发文节奏',font:{size:14,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:11}}}},
+scales:{y:{position:'left',title:{display:true,text:'互动量'}},y1:{position:'right',title:{display:true,text:'笔记数'},grid:{drawOnChartArea:false},suggestedMax:16},x:{ticks:{maxRotation:60,minRotation:60,font:{size:9}}}}}});
+
+/* ============ PART 2 · Stage 1 内容 → 被看见 ============ */
+/* 02 ch_tier：达人粉丝层级分布 */
+new Chart(document.getElementById('ch_tier'),{type:'doughnut',data:{labels:['1000-5000 (KOC)','5000-1w','1w-10w','<1000 (素人)','10w-50w','企业号/官号'],
+datasets:[{data:[47,31,28,21,1,6],backgroundColor:[P.amber,P.p2,P.primary,P.grey,P.purple,P.blue],borderRadius:4,borderWidth:2,borderColor:'#fff'}]},
+options:{...baseOpt,plugins:{title:{display:true,text:'达人粉丝层级分布（134 位）',font:{size:14,weight:'bold'}},legend:{position:'right',labels:{boxWidth:12,font:{size:11}}}}}});
+
+/* 03 ch_tierBar：各粉丝层互动总量 vs 人均互动 */
+new Chart(document.getElementById('ch_tierBar'),{type:'bar',data:{labels:['<1000','1000-5000','5000-1w','1w-10w','10w-50w'],datasets:[
+  {label:'互动总量',yAxisID:'y',data:[148,8306,17449,19610,1358],backgroundColor:P.primary,borderRadius:6},
+  {type:'line',label:'人均互动',yAxisID:'y1',data:[7,177,563,700,1358],borderColor:P.blue,backgroundColor:P.blue,borderWidth:2.5,tension:.4,pointRadius:4}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'各粉丝层互动总量 vs 人均互动',font:{size:14,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:11}}}},
+scales:{y:{position:'left',title:{display:true,text:'互动总量'}},y1:{position:'right',title:{display:true,text:'人均互动'},grid:{drawOnChartArea:false}}}}});
+
+/* 04 ch_type：互动量按内容形式拆分 */
+new Chart(document.getElementById('ch_type'),{type:'doughnut',data:{labels:['图文 132 篇 / 均互动 325','视频 75 篇 / 均互动 57'],
+datasets:[{data:[42904,4265],backgroundColor:[P.primary,P.grey],borderRadius:4,borderWidth:2,borderColor:'#fff'}]},
+options:{...baseOpt,plugins:{title:{display:true,text:'平台口径：互动量按内容形式拆分（图文占 91%）',font:{size:13,weight:'bold'}},legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}}}}});
+
+/* 05 ch_starForm：星任务内容形式 × 任务 ROI（唯一有站内成交回传的形式口径） */
+new Chart(document.getElementById('ch_starForm'),{data:{labels:['视频·发膜实测 (1)','效果直推 (9)','单推 ZF (6)','真实使用好评 (4)','炸毛沙发本命发膜 (1)'],datasets:[
+  {type:'bar',label:'任务 ROI',yAxisID:'y',data:[4.46,2.80,1.76,1.09,0.42],backgroundColor:[P.primary,P.green,P.grey,P.p3,P.p3],borderRadius:6},
+  {type:'line',label:'单条均价（元，右轴）',yAxisID:'y1',data:[4400,2444,568,2228,2750],borderColor:P.blue,backgroundColor:P.blue,borderWidth:2.5,tension:.3,pointRadius:4}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'星任务实测：最贵的一条实测视频 ROI 最高（4.46）',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}}},
+scales:{y:{position:'left',title:{display:true,text:'任务 ROI'},beginAtZero:true},y1:{position:'right',title:{display:true,text:'单条均价（元）'},grid:{drawOnChartArea:false},beginAtZero:true},x:{ticks:{maxRotation:30,minRotation:30,font:{size:9}}}}}});
+
+/* 06 ch_topic：品牌话题 30 日新增笔记 TOP10 */
+new Chart(document.getElementById('ch_topic'),{type:'bar',data:{labels:['#函得仕','#防脱洗发水','#防脱精华','#发膜','#控油蓬松洗发水','#罐装发膜','#新年烫染发膜','#次抛发膜','#头皮精华','#控油瓶'],
+datasets:[{label:'30 日新增笔记',data:[113,69,55,52,38,26,14,13,10,8],backgroundColor:P.primary,borderRadius:6}]},
+options:{...baseOpt,indexAxis:'y',plugins:{title:{display:true,text:'品牌话题 30 日新增笔记 TOP10',font:{size:14,weight:'bold'}},legend:{display:false}},scales:{y:{ticks:{font:{size:10}}}}}});
+
+/* ============ PART 2 · Stage 2 被看见 → 搜品牌词 ============ */
+/* 07 ch_map：逐日站外互动 vs 站内搜索访客 */
+new Chart(document.getElementById('ch_map'),{data:{labels:dayLab,datasets:[
+  {type:'bar',label:'站外日互动量',yAxisID:'y',data:dInter,backgroundColor:P.p3,borderRadius:4},
+  {type:'line',label:'站内搜索访客 ipvuv',yAxisID:'y1',data:dSearchUV,borderColor:P.blue,backgroundColor:P.blue,borderWidth:2.5,tension:.35,pointRadius:3}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'逐日：站外互动（柱）vs 站内搜索访客（线）',font:{size:14,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:11}}}},
+scales:{y:{position:'left',title:{display:true,text:'站外互动'}},y1:{position:'right',title:{display:true,text:'搜索 ipvuv'},grid:{drawOnChartArea:false},suggestedMin:1200},x:{ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:16}}}}});
+
+/* 08 ch_scatter：相关性与回归 */
+new Chart(document.getElementById('ch_scatter'),{data:{datasets:[
+  {type:'scatter',label:'7 月每日（n=31）',data:dInter.map((v,i)=>({x:v,y:dSearchUV[i]})),backgroundColor:P.primary,pointRadius:4.5},
+  {type:'line',label:'拟合线 y=1662+0.171x',data:[{x:0,y:1662},{x:5800,y:2655}],borderColor:P.blue,borderWidth:2,borderDash:[6,4],pointRadius:0,fill:false}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'相关性 r=0.617：每 1000 互动 ≈ +171 搜索访客',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:11}}}},
+scales:{x:{title:{display:true,text:'站外当日互动量'}},y:{title:{display:true,text:'站内当日搜索 ipvuv'},suggestedMin:1300}}}});
+
+/* 09 ch_bw：逐日 站外互动 vs 品牌词 ipv vs 搜索总 ipv */
+new Chart(document.getElementById('ch_bw'),{data:{labels:dayLab,datasets:[
+  {type:'bar',label:'站外日互动量',yAxisID:'y',data:dInter,backgroundColor:P.p3,borderRadius:4},
+  {type:'line',label:'品牌词簇 ipv（含"函得仕"的全部词）',yAxisID:'y1',data:dKwIpv,borderColor:P.primary,backgroundColor:P.primary,borderWidth:2.5,tension:.35,pointRadius:3},
+  {type:'line',label:'搜索渠道总 ipv',yAxisID:'y1',data:dSeIpv,borderColor:P.blue,borderWidth:2,borderDash:[6,4],tension:.35,pointRadius:0}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'逐日：站外互动 vs 品牌词 ipv（r=0.649）vs 搜索总 ipv（r=0.607）',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}}},
+scales:{y:{position:'left',title:{display:true,text:'站外互动'}},y1:{position:'right',title:{display:true,text:'商品浏览 ipv'},grid:{drawOnChartArea:false},suggestedMin:800},x:{ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:16}}}}});
+
+/* 10 ch_bwmix：品牌词簇内部结构 */
+new Chart(document.getElementById('ch_bwmix'),{data:{labels:['发膜词','店铺/纯品牌词','洗护词(非防脱)','修护霜/新品词','防脱洗护词','其他小词'],datasets:[
+  {type:'bar',label:'曝光份额 %',yAxisID:'y',data:[57.9,20.0,11.1,3.7,3.3,4.1],backgroundColor:P.grey,borderRadius:6},
+  {type:'bar',label:'词归因成交份额 %',yAxisID:'y',data:[65.4,20.1,8.5,3.2,0.5,2.3],backgroundColor:P.primary,borderRadius:6},
+  {type:'line',label:'每万曝光成交（元，右轴）',yAxisID:'y1',data:[8303,7409,5616,6304,1096,4120],borderColor:P.blue,backgroundColor:P.blue,borderWidth:2.5,tension:.3,pointRadius:4}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'品牌词簇内部：防脱词有曝光没成交（每万曝光仅 1096 元）',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}}},
+scales:{y:{position:'left',title:{display:true,text:'份额 %'},max:70},y1:{position:'right',title:{display:true,text:'每万曝光成交（元）'},grid:{drawOnChartArea:false},beginAtZero:true},x:{ticks:{maxRotation:30,minRotation:30,font:{size:10}}}}}});
+
+/* 11 ch_prism：搜索意图结构 vs 发膜大盘 */
+new Chart(document.getElementById('ch_prism'),{type:'bar',data:{labels:['品牌意图','品类意图','其他','产品意图','店铺意图','寻址类','对话咨询','知识百科'],datasets:[
+  {label:'函得仕成交占比 %',data:[68.55,17.90,8.66,0.14,3.49,1.25,0,0],backgroundColor:P.primary,borderRadius:6},
+  {label:'发膜品类大盘占比 %',data:[37.82,38.24,13.91,5.68,2.74,1.35,0.15,0.12],backgroundColor:P.grey,borderRadius:6}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'搜索意图结构：函得仕 vs 发膜大盘（7/1–7/7 同窗口）',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}}},
+scales:{y:{title:{display:true,text:'占搜索成交 %'}},x:{ticks:{maxRotation:30,minRotation:30,font:{size:10}}}}}});
+
+/* 12 ch_prismuv：品牌词 vs 品类词的剪刀差 */
+new Chart(document.getElementById('ch_prismuv'),{data:{labels:['品牌意图','品类意图'],datasets:[
+  {type:'bar',label:'占搜索UV %',yAxisID:'y',data:[26.74,47.62],backgroundColor:P.grey,borderRadius:6},
+  {type:'bar',label:'占搜索成交 %',yAxisID:'y',data:[68.31,17.47],backgroundColor:P.primary,borderRadius:6},
+  {type:'line',label:'每 UV 成交（元，右轴）',yAxisID:'y1',data:[4.76,0.68],borderColor:P.blue,backgroundColor:P.blue,borderWidth:2.5,pointRadius:5}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'剪刀差：品类词占人头、品牌词占钱（7 月全月，UV 价值 7 倍）',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}}},
+scales:{y:{position:'left',title:{display:true,text:'占比 %'},max:80},y1:{position:'right',title:{display:true,text:'元 / UV'},grid:{drawOnChartArea:false},beginAtZero:true},x:{ticks:{font:{size:11}}}}}});
+
+/* ============ PART 2 · Stage 3 搜品牌词 → 进店 ============ */
+/* 13 ch_starSrch：同口径发膜笔记 6→7 月四指标 */
+new Chart(document.getElementById('ch_starSrch'),{type:'bar',data:{labels:['CPE（元）','进店成本（元）','进店中搜索占比 %','成交 UV / 进店 %'],datasets:[
+  {label:'2026-06（19 条）',data:[5.09,2.83,30.8,12.83],backgroundColor:P.grey,borderRadius:6},
+  {label:'2026-07（21 条）',data:[2.62,3.78,64.0,11.20],backgroundColor:[P.green,P.primary,P.blue,P.primary],borderRadius:6}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'同口径发膜笔记：只有 CPE 变好，进店成本与成交率都变差',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}},tooltip:logTip},
+scales:{y:{type:'logarithmic',title:{display:true,text:'数值（对数轴，元与 % 混排）'}},x:{ticks:{maxRotation:20,minRotation:20,font:{size:10}}}}}});
+
+/* ============ PART 2 · Stage 4 进店 → 成交（断点）============ */
+/* 14 ch_starROI：21 条逐笔 ROI 与真实预算 */
+new Chart(document.getElementById('ch_starROI'),{data:{labels:STAR.map(r=>r[0]),datasets:[
+  {type:'bar',label:'任务 ROI',yAxisID:'y',data:STAR.map(r=>r[4]),backgroundColor:STAR.map(r=>r[4]>=2?P.green:(r[4]>=1?P.amber:P.grey)),borderRadius:5},
+  {type:'line',label:'盈亏平衡线 ROI=1',yAxisID:'y',data:STAR.map(()=>1),borderColor:P.primary,borderWidth:1.5,borderDash:[5,4],pointRadius:0},
+  {type:'line',label:'真实预算（元，右轴）',yAxisID:'y1',data:STAR.map(r=>r[1]),borderColor:P.blue,backgroundColor:P.blue,borderWidth:2,tension:.25,pointRadius:3}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'21 条笔记逐笔：任务 ROI（对数轴）与真实预算——绿=ROI≥2、黄=1–2、灰=亏',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}},tooltip:logTip},
+scales:{y:{type:'logarithmic',position:'left',title:{display:true,text:'任务 ROI（对数轴）'}},y1:{position:'right',title:{display:true,text:'真实预算（元）'},grid:{drawOnChartArea:false},beginAtZero:true},x:{ticks:{maxRotation:60,minRotation:60,font:{size:9}}}}}});
+
+/* 15 ch_starScatter：互动 UV vs 成交 UV */
+new Chart(document.getElementById('ch_starScatter'),{type:'scatter',data:{datasets:[
+  {label:'成交 UV ≥ 100（3 条）',data:STAR.filter(r=>r[3]>=100).map(r=>({x:r[2],y:r[3]})),backgroundColor:P.primary,pointRadius:6},
+  {label:'成交 UV 10–99（13 条）',data:STAR.filter(r=>r[3]>=10&&r[3]<100).map(r=>({x:r[2],y:r[3]})),backgroundColor:P.p3,pointRadius:5},
+  {label:'成交 UV < 10（5 条）',data:STAR.filter(r=>r[3]<10).map(r=>({x:r[2],y:r[3]})),backgroundColor:P.grey,pointRadius:5}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'互动与成交脱钩：互动 1200+ 的 7 条，成交 UV 从 466 到 6',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}}},
+scales:{x:{title:{display:true,text:'互动 UV'},beginAtZero:true},y:{title:{display:true,text:'成交 UV'},beginAtZero:true}}}});
+
+/* 16 ch_funnel：21 条合计漏斗与逐段转化率 */
+new Chart(document.getElementById('ch_funnel'),{data:{labels:['阅读 UV','进店 UV','加购 UV','成交 UV'],datasets:[
+  {type:'bar',label:'21 条合计 UV',yAxisID:'y',data:[95525,10968,5774,1228],backgroundColor:[P.grey,P.p3,P.amber,P.primary],borderRadius:6},
+  {type:'line',label:'上一段转化率 %（右轴）',yAxisID:'y1',data:[null,11.48,52.64,21.27],borderColor:P.blue,backgroundColor:P.blue,borderWidth:2.5,tension:.25,pointRadius:5,spanGaps:true}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'加购率 52.6% 很高，加购→成交只剩 21.3%：断点在最后一段',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}},tooltip:logTip},
+scales:{y:{type:'logarithmic',position:'left',title:{display:true,text:'UV（对数轴）'}},y1:{position:'right',title:{display:true,text:'转化率 %'},grid:{drawOnChartArea:false},beginAtZero:true,suggestedMax:60}}}});
+
+/* ============ PART 2 · Stage 4 附图：评论侧 ============ */
+/* 17 ch_sent：评论情感分布 */
+new Chart(document.getElementById('ch_sent'),{type:'pie',data:{labels:['中性 68 条 (45.6%)','积极 51 条 (34.2%)','消极 22 条 (14.7%)','未分类 8 条'],
+datasets:[{data:[68,51,22,8],backgroundColor:[P.grey,P.green,P.primary,'#f1f5f9'],borderRadius:4,borderWidth:2,borderColor:'#fff'}]},
+options:{...baseOpt,plugins:{title:{display:true,text:'评论情感分布（采集 149 条）',font:{size:14,weight:'bold'}},legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}}}}});
+
+/* 18 ch_word：评论高频词 */
+new Chart(document.getElementById('ch_word'),{type:'bar',data:{labels:['油','好用','防脱','掉发','头皮','头发','控油','洗发水','干','效果','味道','蓬松','发膜','多久见效','哪里买'],
+datasets:[{label:'评论提及次数',data:[22,16,12,9,8,8,7,7,7,6,5,5,5,5,3],backgroundColor:[P.primary,P.green,P.p2,P.p2,P.p2,P.p2,P.amber,P.p3,P.amber,P.p3,P.primary,P.p3,P.p3,P.blue,P.blue],borderRadius:6}]},
+options:{...baseOpt,indexAxis:'y',plugins:{title:{display:true,text:'评论高频词（红=风险 / 绿=正向 / 蓝=需求）',font:{size:14,weight:'bold'}},legend:{display:false}},scales:{y:{ticks:{font:{size:11}}}}}});
+
+/* ============ PART 2 · 2.5 断点归因 ============ */
+/* 19 ch_hanMix：函得仕内部结构 */
+new Chart(document.getElementById('ch_hanMix'),{data:{labels:['洗发水 6月','洗发水 7月','发膜 6月','发膜 7月'],datasets:[
+  {type:'bar',label:'笔记数',yAxisID:'y',data:[56,97,38,46],backgroundColor:[P.grey,P.primary,P.grey,P.green],borderRadius:6},
+  {type:'line',label:'单篇均互动',yAxisID:'y1',data:[323,289,475,469],borderColor:P.blue,backgroundColor:P.blue,borderWidth:2.5,tension:.2,pointRadius:5}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'函得仕内部结构：增量全砸在效率更低的洗发水上',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:11}}}},
+scales:{y:{position:'left',title:{display:true,text:'笔记数'}},y1:{position:'right',title:{display:true,text:'单篇均互动'},grid:{drawOnChartArea:false},suggestedMin:0,suggestedMax:600}}}});
+
+/* 20 ch_cat3：站内类目结构三期（100% 堆叠） */
+new Chart(document.getElementById('ch_cat3'),{type:'bar',data:{labels:['2025年7月（18.98w）','2026年6月（219.86w）','2026年7月（92.16w）'],datasets:[
+  {label:'发膜 %',data:[53.5,93.6,88.6],backgroundColor:P.primary,borderRadius:4},
+  {label:'洗发水 %',data:[40.9,5.4,9.2],backgroundColor:P.blue,borderRadius:4},
+  {label:'头皮/护发精油等 %',data:[5.6,1.0,2.2],backgroundColor:P.grey,borderRadius:4}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'站内类目结构三期：洗发水从 40.9% 退到 9.2%',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}}},
+scales:{x:{stacked:true,ticks:{font:{size:10}}},y:{stacked:true,max:100,title:{display:true,text:'确收占比 %'}}}}});
+
+/* 21 ch_mis：资源与生意的错配 */
+new Chart(document.getElementById('ch_mis'),{type:'bar',data:{labels:['发膜','洗发水系（防脱+控油）','精华 / 新品 / 其他'],datasets:[
+  {label:'站外笔记份额 %',data:[24.1,60.4,15.6],backgroundColor:P.grey,borderRadius:6},
+  {label:'站外互动份额 %',data:[40.1,53.2,6.7],backgroundColor:P.p3,borderRadius:6},
+  {label:'站内确收份额 %',data:[88.6,9.2,2.2],backgroundColor:P.primary,borderRadius:6}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'资源与生意的错配：笔记条数在洗发水，站内确收在发膜',font:{size:14,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:11}}}},
+scales:{y:{title:{display:true,text:'份额 %'},max:100},x:{ticks:{font:{size:10}}}}}});
+
+/* 21b ch_lens：条数口径 vs 金额口径（2.5.1 校准） */
+new Chart(document.getElementById('ch_lens'),{type:'bar',data:{labels:['发膜 / 护发线','洗发 / 头皮 / 防脱线','全线综合（不可强分）','标题无产品线索'],datasets:[
+  {label:'笔记条数占比 %',data:[17.9,48.3,9.2,23.7],backgroundColor:P.grey,borderRadius:6},
+  {label:'投放金额占比 %',data:[35.0,32.7,21.1,9.9],backgroundColor:P.primary,borderRadius:6},
+  {label:'互动占比 %',data:[38.6,40.6,12.2,6.6],backgroundColor:P.p3,borderRadius:6}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'同一批 207 篇笔记：条数口径洗护线领先，金额口径发膜领先（逐篇归类口径；双线兼提 2 篇 / 1.0% 未列出）',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:11}}}},
+scales:{y:{title:{display:true,text:'占比 %'},max:55},x:{ticks:{font:{size:10}}}}}});
+
+/* ============ PART 3 竞争位置 ============ */
+/* 22 ch_sov：竞争集份额对比 */
+new Chart(document.getElementById('ch_sov'),{type:'bar',data:{labels:SOV.map(r=>r[0]),datasets:[
+  {label:'互动份额 %',data:SOV.map(r=>r[7]),backgroundColor:SOV.map(r=>r[0]==='函得仕'?P.primary:P.p3),borderRadius:6},
+  {label:'笔记份额 %',data:SOV.map(r=>r[8]),backgroundColor:SOV.map(r=>r[0]==='函得仕'?P.blue:P.grey),borderRadius:6}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'竞争集内份额对比：互动份额 vs 笔记份额（13 家全集口径，7 月）',font:{size:14,weight:'bold'}},legend:{labels:{boxWidth:12}}},
+scales:{y:{title:{display:true,text:'份额 %'}},x:{ticks:{maxRotation:45,minRotation:45,font:{size:10}}}}}});
+
+/* 23 ch_mask：发膜赛道 铺量 vs 单篇效率 */
+new Chart(document.getElementById('ch_mask'),{data:{labels:MASK.map(r=>r[0]),datasets:[
+  {type:'bar',label:'发膜笔记数',yAxisID:'y',data:MASK.map(r=>r[1]),backgroundColor:MASK.map(r=>r[0]==='函得仕'?P.primary:(r[0]==='潘婷PANTENE'?P.purple:P.grey)),borderRadius:6},
+  {type:'line',label:'发膜单篇均互动',yAxisID:'y1',data:MASK.map(r=>r[3]),borderColor:P.p2,backgroundColor:P.p2,borderWidth:2.5,tension:.3,pointRadius:4}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'发膜赛道（护发素/发膜品类内，7 月）：铺量 vs 单篇效率',font:{size:14,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:11}}}},
+scales:{y:{position:'left',title:{display:true,text:'发膜笔记数'}},y1:{position:'right',title:{display:true,text:'单篇均互动'},grid:{drawOnChartArea:false}},x:{ticks:{maxRotation:45,minRotation:45,font:{size:9}}}}}});
+
+/* 24 ch_pantConc：潘婷集中度游戏 */
+new Chart(document.getElementById('ch_pantConc'),{data:{labels:['潘婷 6月','潘婷 7月','函得仕 7月'],datasets:[
+  {type:'bar',label:'全量单篇均互动',yAxisID:'y',data:[1161,1487,228],backgroundColor:P.grey,borderRadius:6},
+  {type:'bar',label:'剔除 Top8 后均互动',yAxisID:'y',data:[683,628,185],backgroundColor:[P.purple,P.purple,P.primary],borderRadius:6},
+  {type:'line',label:'Top8 互动集中度 %（右轴）',yAxisID:'y1',data:[41.6,58.3,22.2],borderColor:P.primary,backgroundColor:P.primary,borderWidth:2.5,tension:.25,pointRadius:5}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'潘婷的 +28% 全部来自 8 条笔记：剔除 Top8 后均互动实际下降',font:{size:13,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:10}}}},
+scales:{y:{position:'left',title:{display:true,text:'单篇均互动'},beginAtZero:true},y1:{position:'right',title:{display:true,text:'Top8 集中度 %'},grid:{drawOnChartArea:false},beginAtZero:true,suggestedMax:70}}}});
+
+/* 25 ch_catMoM：竞争集互动量环比 */
+new Chart(document.getElementById('ch_catMoM'),{type:'bar',data:{labels:['诗裴丝','吕Ryo','馥绿德雅','Off&Relax','函得仕','chillmore','卡诗','若也','潘婷','芬浓','清扬','阿道夫'],
+datasets:[{label:'互动量环比 %',data:[296,261,250,95,54,30,-4,-11,-21,-21,-57,-66],backgroundColor:[P.p2,P.p2,P.p2,P.p3,P.primary,P.p3,P.grey,P.grey,P.grey,P.grey,P.grey,P.grey],borderRadius:6}]},
+options:{...baseOpt,plugins:{title:{display:true,text:'竞争集互动量环比（6→7 月，%；丰添 +2058% 已略去）',font:{size:13,weight:'bold'}},legend:{display:false}},
+scales:{y:{title:{display:true,text:'环比 %'},grid:{color:(c)=>c.tick.value===0?'#94a3b8':'#eef0f4'}},x:{ticks:{maxRotation:45,minRotation:45,font:{size:10}}}}}});
+
+/* 26 ch_catAvg：单篇均互动 6→7 月 */
+new Chart(document.getElementById('ch_catAvg'),{type:'bar',data:{labels:['13家集内均值','10家同量级均值','潘婷','吕Ryo','丰添','芬浓','清扬','馥绿德雅','诗裴丝','阿道夫','chillmore','Off&Relax','若也','函得仕','卡诗'],datasets:[
+  {label:'6 月单篇均互动',data:[447,324,1161,436,51,305,431,306,176,555,256,302,339,229,255],backgroundColor:P.grey,borderRadius:6},
+  {label:'7 月单篇均互动',data:[448,484,1486,725,594,556,555,536,528,503,448,387,287,228,152],backgroundColor:[P.amber,P.green,P.purple,P.p3,P.p3,P.p3,P.p3,P.p3,P.p3,P.p3,P.p3,P.p3,P.p3,P.primary,P.p3],borderRadius:6}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'单篇均互动 6→7 月：13家全集走平（447→448），10家同量级抬升 49%（324→484），函得仕原地不动',font:{size:12,weight:'bold'}},legend:{labels:{boxWidth:12}}},
+scales:{y:{title:{display:true,text:'单篇均互动'}},x:{ticks:{maxRotation:45,minRotation:45,font:{size:9}}}}}});
+
+/* ============ PART 4 行动 ============ */
+/* 27 ch_budget3：三档预算的钱与产出 */
+new Chart(document.getElementById('ch_budget3'),{data:{labels:['≤880 元 · 直发 ZF（6 条）','1,980–2,750 元 · 腰部报备（14 条）','≥4,400 元 · 头部实测（1 条）'],datasets:[
+  {type:'bar',label:'预算份额 %',yAxisID:'y',data:[8.2,81.2,10.6],backgroundColor:P.grey,borderRadius:6},
+  {type:'bar',label:'任务 GMV 份额 %',yAxisID:'y',data:[6.1,73.9,20.0],backgroundColor:P.primary,borderRadius:6},
+  {type:'line',label:'档位 ROI（右轴）',yAxisID:'y1',data:[1.76,2.15,4.46],borderColor:P.blue,backgroundColor:P.blue,borderWidth:2.5,tension:.25,pointRadius:6}
+]},options:{...baseOpt,plugins:{title:{display:true,text:'81% 的钱压在中间档，而 ROI 最高的是唯一一条最贵的笔记',font:{size:14,weight:'bold'}},legend:{labels:{boxWidth:12,font:{size:11}}}},
+scales:{y:{position:'left',title:{display:true,text:'份额 %'},max:100},y1:{position:'right',title:{display:true,text:'任务 ROI'},grid:{drawOnChartArea:false},beginAtZero:true,suggestedMax:5},x:{ticks:{font:{size:10}}}}}});
+
+/* ============ 交互 ============ */
+let isEditing=false;
+function toggleEdit(){
+  isEditing=!isEditing;
+  document.querySelector('.wrap').contentEditable=isEditing;
+  const b=document.getElementById('editBtn');
+  b.classList.toggle('on',isEditing);
+  b.textContent=isEditing?'编辑中':'编辑';
+}
+function saveHTML(){
+  const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='函得仕_小红书监测看板_2026年7月.html';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+document.addEventListener('keydown',function(e){
+  if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();saveHTML();}
+});
+function exportPDF(){window.print();}
+</script>
+
+</body>
+</html>
